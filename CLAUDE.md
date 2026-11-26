@@ -21,6 +21,8 @@ The GitHub repo (`Seif-Douida/portfolio`) is **public**. Private inputs (the bra
 - `npm run test:unit`: Vitest (`tests/unit/`). One file: `npx vitest run tests/unit/<name>.test.ts`.
 - `npm run test:e2e`: Playwright (`tests/e2e/`) against `next start` on port 3100. Needs a fresh `npm run build`. One file: `npx playwright test tests/e2e/<name>.spec.ts`. Against a deployed site: `BASE_URL=<url> npx playwright test`.
 - `npm run check`: lint, typecheck, unit tests, build and e2e tests, in that order. Run it after every feature.
+- On Windows, run tests from PowerShell. From Git Bash every Vitest file fails with "Cannot read properties of undefined (reading 'config')": the shell reports the drive as `C:` instead of `c:`, so Vitest loads twice.
+- Check 9 saves full-page screenshots to `test-results/screens/<route>-<width>.png` for review.
 
 ## Architecture
 

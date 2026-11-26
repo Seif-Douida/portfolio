@@ -10,8 +10,8 @@ This file tracks progress on the portfolio site: what's done, what's next, what'
 - **Mockup:** the homepage is on its third pass, on the design canvas. A local copy is in `docs/design/`.
 - **Design doc:** [docs/superpowers/specs/2026-11-26-portfolio-site-design.md](docs/superpowers/specs/2026-11-26-portfolio-site-design.md), approved by Seif.
 - **Build plan:** [docs/superpowers/plans/2026-11-26-portfolio-foundation-and-homepage.md](docs/superpowers/plans/2026-11-26-portfolio-foundation-and-homepage.md). It covers build steps 1, 2, 4 and 7 in 14 tasks.
-- **Plan progress:** Tasks 1 and 2 of 14 done. Task 1 is pushed; Task 2 waits for Seif's commit.
-- **Next step:** Task 3, the check harness and CI.
+- **Plan progress:** Tasks 1 to 3 of 14 done. Tasks 1 and 2 are pushed; Task 3 waits for Seif's commit.
+- **Next step:** Task 4, the sources list, the sword proof marks and the image dialog.
 
 ## Done
 
@@ -28,6 +28,14 @@ This file tracks progress on the portfolio site: what's done, what's next, what'
 - **Stack chosen:** Next.js on Vercel. The design doc is written and revised.
 - **Plan Task 1,** done 2026-11-26: Next.js 16.4 app with Tailwind 4.3, Vitest and Playwright set up; `.gitignore` keeps every private file out (checked by a test); `CLAUDE.md` split into a public file and a local `CLAUDE.local.md`.
 - **Plan Task 2,** done 2026-11-26: the eight brand colours, three corner radii and the fonts (Fraunces 500, Inter 400) are the only ones Tailwind knows; skip link and base layout. Tests check the palette (no colour outside the eight anywhere in the code), that only those two fonts ship, and that every Fraunces element renders at 500.
+- **Plan Task 3,** done 2026-11-26: the automated checks, run on every page at every push by a GitHub Actions workflow:
+  - no phone number on the page or in the CV PDF;
+  - GitHub links go only to the public repos;
+  - no placeholder or draft text;
+  - no serious accessibility problem at phone and desktop width;
+  - no sideways scrolling at 390, 768, 1024 and 1280 px, with a screenshot of each for review.
+
+  Each check was first shown to fail on a deliberately broken page.
 
 ## Build steps
 
@@ -44,6 +52,7 @@ This file tracks progress on the portfolio site: what's done, what's next, what'
 
 - **Before Task 7:** which hero photo ships.
 - **Before Task 11:** confirm PatchPulse's "What's next" text and its test count.
+- **After the Task 3 push:** confirm the first GitHub Actions run is green (the repo's Actions tab).
 - **Once the repo is pushed,** connect it to Vercel in the dashboard (one time).
 - **Assets:**
   - the CV as a PDF, without the phone number;
@@ -63,15 +72,15 @@ This file tracks progress on the portfolio site: what's done, what's next, what'
 
 ## Last check run
 
-26 Nov 2026, after Task 2: `npm run check` passed: lint, typecheck, 18 unit tests, build, 2 browser tests.
+26 Nov 2026, after Task 3: `npm run check` passed: lint, typecheck, 30 unit tests, build, 11 browser tests (1 skipped: the CV PDF check waits for the PDF).
 
 ## Next commit
 
-After Task 2. Seif runs:
+After Task 3. Seif runs:
 
 ```bash
 git add -A
 git status --short
-git commit -m "feat: brand tokens, fonts and base layout with palette and font checks"
+git commit -m "test: privacy, content, accessibility and layout checks, plus CI"
 git push
 ```
