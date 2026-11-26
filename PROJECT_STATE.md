@@ -1,0 +1,78 @@
+# Project state
+
+Last updated: 2026-11-26.
+
+This file tracks progress on the portfolio site: what's done, what's next, what's waiting on Seif, and the last check results. Claude updates it after each piece of work. It is committed, so it holds no private details.
+
+## Where we are
+
+- **Phase:** building. The plan runs natively, task by task (Seif chose this on 26 Nov 2026).
+- **Mockup:** the homepage is on its third pass, on the design canvas. A local copy is in `docs/design/`.
+- **Design doc:** [docs/superpowers/specs/2026-11-26-portfolio-site-design.md](docs/superpowers/specs/2026-11-26-portfolio-site-design.md), approved by Seif.
+- **Build plan:** [docs/superpowers/plans/2026-11-26-portfolio-foundation-and-homepage.md](docs/superpowers/plans/2026-11-26-portfolio-foundation-and-homepage.md). It covers build steps 1, 2, 4 and 7 in 14 tasks.
+- **Plan progress:** Task 1 of 14 done (scaffold, tooling, ignore rules, `CLAUDE.md` split). Waiting for Seif's first commit and push.
+- **Next step:** Task 2, brand tokens, fonts and base layout.
+
+## Done
+
+- **Brand direction:** palette, type, voice, and the gold sword proof marks. Draft copy is in `content/`.
+- **Homepage mockup, first pass,** done 2026-11-25.
+- **Second and third passes,** done 2026-11-26:
+  - rounded corners;
+  - live product previews in browser frames;
+  - Side quests moved to an About page;
+  - photos shown as shot, with no grading;
+  - the crimson glow animated and kept off the hero photo;
+  - the motion set: hero entrance, cards rising into view, hover lift, scrolling previews, sword slide;
+  - pictures chosen for Elden Path and the thesis.
+- **Stack chosen:** Next.js on Vercel. The design doc is written and revised.
+- **Plan Task 1,** done 2026-11-26: Next.js 16.4 app with Tailwind 4.3, Vitest and Playwright set up; `.gitignore` keeps every private file out (checked by a test); `CLAUDE.md` split into a public file and a local `CLAUDE.local.md`.
+
+## Build steps
+
+- [ ] 1. Foundation: `.gitignore`, `CLAUDE.md` split, repo setup commands, scaffold, tokens, fonts, layout, glow, nav, footer, CI and checks
+- [ ] 2. Homepage: sections from the mockup, motion set, mobile layout, `Proof`, `ImageDialog`
+- [ ] 3. Education and achievements: mockup update, then cards with their images
+- [ ] 4. Case study template and PatchPulse
+- [ ] 5. Job Insight and Elden Path case studies, then Waqtach and Jardin de Parfums
+- [ ] 6. Interactive system diagram
+- [ ] 7. Metadata, share image, sitemap, analytics, 404, weekly link check
+- [ ] 8. About page
+
+## Waiting on Seif
+
+- **Before Task 7:** which hero photo ships.
+- **Before Task 11:** confirm PatchPulse's "What's next" text and its test count.
+- **Once the repo is pushed,** connect it to Vercel in the dashboard (one time).
+- **Assets:**
+  - the CV as a PDF, without the phone number;
+  - the Waqtach screenshot.
+- **Content:** side-quest content for the About page.
+- **Decisions:**
+  - which hero photo ships;
+  - the header name (full name or "Seif").
+- **Elden Path:**
+  - the demo fix (the card says "Demo offline" until then);
+  - the measured number.
+
+## Known issues
+
+- **Elden Path's API returns 503,** seen on 26 Nov 2026, so the demo chat can't answer.
+- **PatchPulse's README still says "nightly",** but the job has run every other night since 5 Nov 2026.
+
+## Last check run
+
+26 Nov 2026, after Task 1: `npm run check` passed (lint, typecheck, 14 unit tests, build; no browser tests yet). `git status --ignored` shows every private file as ignored.
+
+## Next commit
+
+After Task 1, the first commit. Seif runs:
+
+```bash
+git add -A
+git status --short
+git commit -m "chore: scaffold Next.js app, ignore rules and project docs"
+git push -u origin main
+```
+
+`git status --short` should list 22 files, none of them private.
