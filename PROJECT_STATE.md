@@ -10,8 +10,8 @@ This file tracks progress on the portfolio site: what's done, what's next, what'
 - **Mockup:** the homepage is on its third pass, on the design canvas. A local copy is in `docs/design/`.
 - **Design doc:** [docs/superpowers/specs/2026-11-26-portfolio-site-design.md](docs/superpowers/specs/2026-11-26-portfolio-site-design.md), approved by Seif.
 - **Build plan:** [docs/superpowers/plans/2026-11-26-portfolio-foundation-and-homepage.md](docs/superpowers/plans/2026-11-26-portfolio-foundation-and-homepage.md). It covers build steps 1, 2, 4 and 7 in 14 tasks.
-- **Plan progress:** Task 1 of 14 done (scaffold, tooling, ignore rules, `CLAUDE.md` split). Waiting for Seif's first commit and push.
-- **Next step:** Task 2, brand tokens, fonts and base layout.
+- **Plan progress:** Tasks 1 and 2 of 14 done. Task 1 is pushed; Task 2 waits for Seif's commit.
+- **Next step:** Task 3, the check harness and CI.
 
 ## Done
 
@@ -27,6 +27,7 @@ This file tracks progress on the portfolio site: what's done, what's next, what'
   - pictures chosen for Elden Path and the thesis.
 - **Stack chosen:** Next.js on Vercel. The design doc is written and revised.
 - **Plan Task 1,** done 2026-11-26: Next.js 16.4 app with Tailwind 4.3, Vitest and Playwright set up; `.gitignore` keeps every private file out (checked by a test); `CLAUDE.md` split into a public file and a local `CLAUDE.local.md`.
+- **Plan Task 2,** done 2026-11-26: the eight brand colours, three corner radii and the fonts (Fraunces 500, Inter 400) are the only ones Tailwind knows; skip link and base layout. Tests check the palette (no colour outside the eight anywhere in the code), that only those two fonts ship, and that every Fraunces element renders at 500.
 
 ## Build steps
 
@@ -62,17 +63,15 @@ This file tracks progress on the portfolio site: what's done, what's next, what'
 
 ## Last check run
 
-26 Nov 2026, after Task 1: `npm run check` passed (lint, typecheck, 14 unit tests, build; no browser tests yet). `git status --ignored` shows every private file as ignored.
+26 Nov 2026, after Task 2: `npm run check` passed: lint, typecheck, 18 unit tests, build, 2 browser tests.
 
 ## Next commit
 
-After Task 1, the first commit. Seif runs:
+After Task 2. Seif runs:
 
 ```bash
 git add -A
 git status --short
-git commit -m "chore: scaffold Next.js app, ignore rules and project docs"
-git push -u origin main
+git commit -m "feat: brand tokens, fonts and base layout with palette and font checks"
+git push
 ```
-
-`git status --short` should list 22 files, none of them private.

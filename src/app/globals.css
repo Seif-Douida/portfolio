@@ -1,26 +1,51 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* Brand tokens replace Tailwind's defaults: no other colours, radii or fonts exist. */
+@theme {
+  --color-*: initial;
+  --radius-*: initial;
+  --font-*: initial;
+
+  /* tokens:start */
+  --color-ink: #15100F;
+  --color-card: #1E1716;
+  --color-border: #3A2A2E;
+  --color-crimson: #C8102E;
+  --color-crimson-bright: #E0173F;
+  --color-gold: #C9A24B;
+  --color-ivory: #F5EEE2;
+  --color-parchment: #D9CFC0;
+  /* tokens:end */
+
+  --radius-card: 14px;
+  --radius-frame: 10px;
+  --radius-control: 8px;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-serif: var(--font-fraunces), Georgia, serif;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
+@layer base {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    color-scheme: dark;
   }
-}
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  body {
+    background-color: var(--color-ink);
+    color: var(--color-ivory);
+    font-family: var(--font-sans);
+  }
+
+  /* Fraunces ships only at 500, and --font-* above also clears Tailwind's weight scale. */
+  .font-serif {
+    font-weight: 500;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 3px;
+  }
 }

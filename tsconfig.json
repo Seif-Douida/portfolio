@@ -41,6 +41,9 @@
   ],
   "exclude": [
     "node_modules",
-    ".superpowers"
+    ".superpowers",
+    "tests",
+    "vitest.config.mts",
+    "playwright.config.ts"
   ]
 }
