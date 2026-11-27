@@ -10,8 +10,8 @@ This file tracks progress on the portfolio site: what's done, what's next, what'
 - **Mockup:** the homepage is on its third pass, on the design canvas. A local copy is in `docs/design/`.
 - **Design doc:** [docs/superpowers/specs/2026-11-26-portfolio-site-design.md](docs/superpowers/specs/2026-11-26-portfolio-site-design.md), approved by Seif.
 - **Build plan:** [docs/superpowers/plans/2026-11-26-portfolio-foundation-and-homepage.md](docs/superpowers/plans/2026-11-26-portfolio-foundation-and-homepage.md). It covers build steps 1, 2, 4 and 7 in 14 tasks.
-- **Plan progress:** Tasks 1 to 3 of 14 done. Tasks 1 and 2 are pushed; Task 3 waits for Seif's commit.
-- **Next step:** Task 4, the sources list, the sword proof marks and the image dialog.
+- **Plan progress:** Tasks 1 to 4 of 14 done. Tasks 1 to 3 are pushed; Task 4 waits for Seif's commit.
+- **Next step:** Task 5, the crimson glow, the motion set and the section shell.
 
 ## Done
 
@@ -35,7 +35,13 @@ This file tracks progress on the portfolio site: what's done, what's next, what'
   - no serious accessibility problem at phone and desktop width;
   - no sideways scrolling at 390, 768, 1024 and 1280 px, with a screenshot of each for review.
 
-  Each check was first shown to fail on a deliberately broken page.
+  Each check was first shown to fail on a deliberately broken page. The first GitHub Actions run was green.
+- **Plan Task 4,** done 2026-11-26: the gold sword proof marks.
+  - `content/sources.ts` lists every source. Repo links are pinned to a commit; each was checked to exist and to contain its number.
+  - A sword on a repo number opens the file in a new tab. A sword on an image (the MSc certificate) opens it larger in a dialog that works by keyboard.
+  - Check 2 tests every sword on every page.
+  - **MSc certificate:** checked for personal data. It shows no ID number, date of birth or signature (the folder covers the signature area), so nothing was blurred. It was re-saved without metadata.
+  - The homepage has a temporary row showing all five swords; Task 7 replaces it.
 
 ## Build steps
 
@@ -52,7 +58,6 @@ This file tracks progress on the portfolio site: what's done, what's next, what'
 
 - **Before Task 7:** which hero photo ships.
 - **Before Task 11:** confirm PatchPulse's "What's next" text and its test count.
-- **After the Task 3 push:** confirm the first GitHub Actions run is green (the repo's Actions tab).
 - **Once the repo is pushed,** connect it to Vercel in the dashboard (one time).
 - **Assets:**
   - the CV as a PDF, without the phone number;
@@ -72,15 +77,15 @@ This file tracks progress on the portfolio site: what's done, what's next, what'
 
 ## Last check run
 
-26 Nov 2026, after Task 3: `npm run check` passed: lint, typecheck, 30 unit tests, build, 11 browser tests (1 skipped: the CV PDF check waits for the PDF).
+26 Nov 2026, after Task 4: `npm run check` passed: lint, typecheck, 34 unit tests, build, 14 browser tests (1 skipped: the CV PDF check waits for the PDF).
 
 ## Next commit
 
-After Task 3. Seif runs:
+After Task 4. Seif runs:
 
 ```bash
 git add -A
 git status --short
-git commit -m "test: privacy, content, accessibility and layout checks, plus CI"
+git commit -m "feat: sources list, Proof sword marks and image dialog"
 git push
 ```

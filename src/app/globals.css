@@ -49,3 +49,27 @@
     outline-offset: 3px;
   }
 }
+
+/* Sword proof marks: the number is underlined in dotted gold; the sword slides out on hover. */
+@layer components {
+  .proof {
+    color: var(--color-ivory);
+    text-decoration: underline dotted var(--color-gold);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 5px;
+  }
+
+  .proof-underline {
+    text-decoration: none;
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .sw-flat {
+    transition: translate 0.25s ease-out;
+  }
+
+  [data-proof]:hover .sw-flat {
+    translate: 4px 0;
+  }
+}
