@@ -1,0 +1,33 @@
+import Link from 'next/link';
+import { CV_PATH, hasCv } from '@/lib/cv';
+import { navItems, site } from '@/lib/site';
+import { MobileNav } from './MobileNav';
+
+// The header overlays the top 88 px of the page, so the hero photo runs behind it.
+export function SiteHeader() {
+  const items = navItems();
+  const cv = hasCv() ? CV_PATH : null;
+
+  return (
+    <header data-site-header="" className="absolute inset-x-0 top-0 z-20">
+      <div className="relative mx-auto flex h-[88px] max-w-[1280px] items-center justify-between px-6 min-[900px]:px-[72px]">
+        <Link href="/" className="font-serif text-[20px] text-ivory">
+          {site.name}
+        </Link>
+        <nav aria-label="Main" className="hidden items-center gap-8 min-[900px]:flex">
+          {items.map((item) => (
+            <a key={item.href} href={item.href} className="text-[15px] text-parchment transition-colors hover:text-ivory">
+              {item.label}
+            </a>
+          ))}
+          {cv && (
+            <a href={cv} className="text-[15px] text-ivory underline decoration-crimson underline-offset-4">
+              Download CV
+            </a>
+          )}
+        </nav>
+        <MobileNav items={items} cv={cv} />
+      </div>
+    </header>
+  );
+}

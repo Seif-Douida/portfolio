@@ -1,6 +1,6 @@
 # Project state
 
-Last updated: 2026-11-26.
+Last updated: 2026-11-27.
 
 This file tracks progress on the portfolio site: what's done, what's next, what's waiting on Seif, and the last check results. Claude updates it after each piece of work. It is committed, so it holds no private details.
 
@@ -10,8 +10,9 @@ This file tracks progress on the portfolio site: what's done, what's next, what'
 - **Mockup:** the homepage is on its third pass, on the design canvas. A local copy is in `docs/design/`.
 - **Design doc:** [docs/superpowers/specs/2026-11-26-portfolio-site-design.md](docs/superpowers/specs/2026-11-26-portfolio-site-design.md), approved by Seif.
 - **Build plan:** [docs/superpowers/plans/2026-11-26-portfolio-foundation-and-homepage.md](docs/superpowers/plans/2026-11-26-portfolio-foundation-and-homepage.md). It covers build steps 1, 2, 4 and 7 in 14 tasks.
-- **Plan progress:** Tasks 1 to 4 of 14 done. Tasks 1 to 3 are pushed; Task 4 waits for Seif's commit.
-- **Next step:** Task 5, the crimson glow, the motion set and the section shell.
+- **Plan progress:** Tasks 1 to 10 of 14 done. Tasks 1 to 4 are pushed; Tasks 5 to 10 (the homepage bundle) wait for Seif's commit.
+- **How we run it now:** related tasks run as one bundle with one commit (Seif's call, 27 Nov 2026). Next bundle: Tasks 11 to 13 (PatchPulse case study, metadata and share image, 404, weekly link check). Then Task 14, the deploy.
+- **Next step:** bundle 2. Before it starts, Seif confirms PatchPulse's "What's next" text and its test count.
 
 ## Done
 
@@ -41,7 +42,14 @@ This file tracks progress on the portfolio site: what's done, what's next, what'
   - A sword on a repo number opens the file in a new tab. A sword on an image (the MSc certificate) opens it larger in a dialog that works by keyboard.
   - Check 2 tests every sword on every page.
   - **MSc certificate:** checked for personal data. It shows no ID number, date of birth or signature (the folder covers the signature area), so nothing was blurred. It was re-saved without metadata.
-  - The homepage has a temporary row showing all five swords; Task 7 replaces it.
+- **Plan Tasks 5 to 10,** done 2026-11-27: the homepage, built from the mockup.
+  - **Shell:** the animated crimson glow (the only looping motion), the section frame, a header that sits over the hero photo, a Menu button below 900 px, and the footer.
+  - **Hero:** Seif's original photo (his choice), the entrance animation, and the MSc sword. The glow is tested to stay clear of the photo at phone, laptop and desktop widths.
+  - **Projects:** PatchPulse, Job Insight and Elden Path with live previews in browser frames that scroll on hover. Elden Path reads "Demo offline" with no demo link. Waqtach and Jardin de Parfums sit under "Also built".
+  - **Experience, How I work (the ivory band), Research and Contact,** with a Copy button for the email that still works where the clipboard is blocked.
+  - **Motion:** cards rise into view as you scroll; under reduced motion nothing moves and nothing is hidden; hover effects apply only to mouse users.
+  - **New checks:** motion, nav and keyboard focus, hero, projects, sections, contact; and the layout check now also catches content running past the screen edge (it caught a real overflow on phones).
+  - The drafts `content/releases.md` and `content/contact.md` are now in code and were removed; `content/experience-and-education.md` keeps only the education half, for its later bundle.
 
 ## Build steps
 
@@ -56,16 +64,14 @@ This file tracks progress on the portfolio site: what's done, what's next, what'
 
 ## Waiting on Seif
 
-- **Before Task 7:** which hero photo ships.
-- **Before Task 11:** confirm PatchPulse's "What's next" text and its test count.
+- **Before bundle 2:** confirm PatchPulse's "What's next" text and its test count.
 - **Once the repo is pushed,** connect it to Vercel in the dashboard (one time).
 - **Assets:**
   - the CV as a PDF, without the phone number;
   - the Waqtach screenshot.
 - **Content:** side-quest content for the About page.
 - **Decisions:**
-  - which hero photo ships;
-  - the header name (full name or "Seif").
+  - none open (hero photo and header name decided 27 Nov 2026).
 - **Elden Path:**
   - the demo fix (the card says "Demo offline" until then);
   - the measured number.
@@ -77,15 +83,15 @@ This file tracks progress on the portfolio site: what's done, what's next, what'
 
 ## Last check run
 
-26 Nov 2026, after Task 4: `npm run check` passed: lint, typecheck, 34 unit tests, build, 14 browser tests (1 skipped: the CV PDF check waits for the PDF).
+27 Nov 2026, after Tasks 5 to 10: `npm run check` passed: lint, typecheck, 41 unit tests, build, 45 browser tests (1 skipped: the CV PDF check waits for the PDF). Screenshots reviewed at 390, 1024 and 1280 px.
 
 ## Next commit
 
-After Task 4. Seif runs:
+After Tasks 5 to 10. Seif runs:
 
 ```bash
 git add -A
 git status --short
-git commit -m "feat: sources list, Proof sword marks and image dialog"
+git commit -m "feat: homepage: glow and motion, header and nav, hero, projects, experience, how I work, research, contact"
 git push
 ```

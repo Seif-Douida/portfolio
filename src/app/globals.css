@@ -44,6 +44,13 @@
     font-weight: 500;
   }
 
+  /* Gold at rest too, so a colour transition on hover never fades the focus ring in from another colour. */
+  a,
+  button,
+  [tabindex] {
+    outline-color: var(--color-gold);
+  }
+
   :focus-visible {
     outline: 2px solid var(--color-gold);
     outline-offset: 3px;
@@ -71,5 +78,165 @@
 
   [data-proof]:hover .sw-flat {
     translate: 4px 0;
+  }
+}
+
+/* Shared type and surfaces, ported from the mockup. */
+@layer components {
+  .label {
+    font-size: 12px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--color-gold);
+  }
+
+  .card {
+    background: color-mix(in srgb, var(--color-card) 90%, transparent);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+    transition:
+      border-color 0.25s,
+      box-shadow 0.25s,
+      transform 0.25s;
+  }
+
+  .shot {
+    display: block;
+    height: var(--shot-h, 350px);
+    overflow: hidden;
+  }
+
+  /* The photo fades out at its edges with a mask (alpha only), so the glow behind shows no seam.
+     The top stays clear for the header that overlays it. */
+  .portrait {
+    --fade-x: linear-gradient(to right, transparent 0%, color-mix(in srgb, var(--color-ink) 15%, transparent) 12%, var(--color-ink) 38%);
+    --fade-bottom: linear-gradient(to top, transparent 0, transparent 18px, var(--color-ink) 30%);
+    --fade-top: linear-gradient(to bottom, transparent 0, transparent 40px, var(--color-ink) 170px);
+    mask-image: var(--fade-x), var(--fade-bottom), var(--fade-top);
+    mask-composite: intersect;
+  }
+
+  @media (width < 900px) {
+    .portrait {
+      --fade-x: linear-gradient(var(--color-ink), var(--color-ink));
+      --fade-top: linear-gradient(to bottom, transparent 0, transparent 70px, var(--color-ink) 200px);
+    }
+  }
+}
+
+/* Motion. Only the glow loops. Entrances play once and move only opacity and translate, so
+   they never fight the hover lift (transform). Everything else answers the visitor. */
+@keyframes drift-a {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.8;
+  }
+  to {
+    transform: translate3d(-90px, 70px, 0) scale(1.12);
+    opacity: 1;
+  }
+}
+
+@keyframes drift-b {
+  from {
+    transform: translate3d(0, 0, 0) scale(1.08);
+    opacity: 1;
+  }
+  to {
+    transform: translate3d(90px, -60px, 0) scale(0.94);
+    opacity: 0.75;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 14px;
+  }
+  to {
+    opacity: 1;
+    translate: none;
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@layer components {
+  .glow {
+    position: absolute;
+    z-index: -1;
+    pointer-events: none;
+    border-radius: 50%;
+    background: radial-gradient(
+      circle,
+      color-mix(in srgb, var(--color-crimson-bright) 35%, transparent) 0%,
+      color-mix(in srgb, var(--color-crimson) 14%, transparent) 42%,
+      transparent 70%
+    );
+    will-change: transform;
+  }
+
+  .glow-a {
+    animation: drift-a 14s ease-in-out infinite alternate;
+  }
+
+  .glow-b {
+    animation: drift-b 18s ease-in-out infinite alternate;
+  }
+
+  .rise-in {
+    animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation-delay: calc(var(--i, 0) * 90ms);
+  }
+
+  .photo-in {
+    animation: fade 1.2s ease-out 0.25s both;
+  }
+
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 35%;
+    }
+  }
+
+  /* Hover answers only real pointers, so a tap on a touch screen leaves nothing stuck. */
+  @media (hover: hover) {
+    .card-link:hover {
+      border-color: var(--color-crimson);
+      box-shadow: 0 0 26px color-mix(in srgb, var(--color-crimson-bright) 35%, transparent);
+      transform: translateY(-4px);
+    }
+
+    .shot img {
+      transition: transform 2.6s ease-in-out;
+    }
+
+    .card-link:hover .shot img {
+      transform: translateY(calc(-100% + var(--shot-h, 350px)));
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .glow-a,
+    .glow-b,
+    .rise-in,
+    .photo-in,
+    .reveal {
+      animation: none;
+    }
+
+    .card-link:hover,
+    .card-link:hover .shot img {
+      transform: none;
+    }
   }
 }

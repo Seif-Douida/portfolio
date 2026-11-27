@@ -26,7 +26,7 @@ describe('privacy: files that must never be committed', () => {
   it.each([
     'CLAUDE.md',
     'PROJECT_STATE.md',
-    'content/releases.md',
+    'content/projects.tsx',
     'docs/superpowers/specs/2026-11-26-portfolio-site-design.md',
     'src/app/page.tsx',
   ])('%s is tracked', (p) => expect(ignored(p)).toBe(false));

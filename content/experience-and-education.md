@@ -1,22 +1,6 @@
-# Experience, and Education and achievements: copy
+# Education and achievements: copy
 
-Draft, 2026-11-25. Sources: the CV for AIUNIVERS, Seif's certificates and photos in `sources/pics/`, and his LinkedIn post about the hackathon. `[sword: …]` marks a proof mark.
-
----
-
-## Experience
-
-Section label (small, gold): Changelog. Heading: Experience.
-
-### AI Engineer · AIUNIVERS · Algiers, hybrid · June 2024 to now
-
-- I built a production computer vision pipeline that checks identity photos against the ICAO biometric standard: image quality, facial feature extraction and a conformance score, across large identity datasets.
-- I co-designed a multi-agent legal AI system for Algerian law in a team of four. I built the document ingestion and the knowledge graph its answers are grounded in.
-- I tuned the vector index and retrieval settings to stay under 20 ms under concurrent load.
-
-No swords here: the work is private. The numbers stand on the CV's word.
-
----
+Draft, 2026-11-25. Sources: Seif's certificates and photos in `sources/pics/`, and his LinkedIn post about the hackathon. `[sword: …]` marks a proof mark. The Experience half of this draft now lives in `content/experience.ts`.
 
 ## Education and achievements
 
