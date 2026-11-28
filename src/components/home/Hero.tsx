@@ -1,16 +1,20 @@
 import Image from 'next/image';
-import hero from '@/assets/hero.jpg';
+import cutout from '@/assets/hero-cutout.png';
 import { Glow } from '@/components/Glow';
 import { Proof } from '@/components/Proof';
+import { Tilt } from '@/components/Tilt';
 import { site } from '@/lib/site';
 
 // The homepage hero. The glow stays left of (desktop) or below (phone) the photo, never on it.
-// Six blocks rise in one after another; the photo fades in.
+// Six blocks rise in one after another; the photo fades in. The portrait is a cut-out standing on
+// a card like the project cards, cropped from the shoulders up, the head rising above the card's top edge,
+// with a gold hairline frame offset behind. On load the photo rises into the card and the frame slides out;
+// on desktop the card tilts toward the mouse.
 export function Hero() {
   return (
     <header
       id="top"
-      className="relative isolate mx-auto w-full max-w-[1280px] [--glow-left:-300px] [--glow-size:600px] [--glow-top:500px] min-[900px]:min-h-[720px] min-[900px]:pb-16 min-[900px]:[--glow-left:-440px] min-[900px]:[--glow-size:860px] min-[900px]:[--glow-top:200px]"
+      className="relative isolate mx-auto w-full max-w-[1280px] pt-[112px] min-[900px]:pt-0 [--glow-left:-300px] [--glow-size:600px] [--glow-top:640px] min-[900px]:min-h-[720px] min-[900px]:pb-16 min-[900px]:[--glow-left:-440px] min-[900px]:[--glow-size:860px] min-[900px]:[--glow-top:200px]"
     >
       {/* Phone: below the photo, behind the text. Desktop: the mockup's spot, left of the photo. */}
       <Glow
@@ -23,17 +27,30 @@ export function Hero() {
       />
       <div
         data-portrait=""
-        className="photo-in relative h-[460px] w-full overflow-hidden min-[900px]:absolute min-[900px]:top-9 min-[900px]:right-0 min-[900px]:h-[684px] min-[900px]:w-[min(560px,44%)]"
+        className="photo-in relative mx-auto mb-9 [perspective:1000px] w-[calc(100%-48px)] max-w-[400px] min-[900px]:absolute min-[900px]:top-[120px] min-[900px]:right-[72px] min-[900px]:mb-0 min-[900px]:w-[min(440px,38%)] min-[900px]:max-w-none"
       >
-        <Image
-          src={hero}
-          alt={`Portrait of ${site.name}`}
-          fill
-          loading="eager"
-          fetchPriority="high"
-          sizes="(min-width: 900px) 560px, 100vw"
-          className="portrait object-cover object-[50%_30%] mix-blend-lighten"
-        />
+        <Tilt className="relative aspect-[1/1.18]">
+          {/* A gold hairline frame, offset behind the card (fully opaque here, so the frame never shows
+              through). On load it slides out from behind it. */}
+          <div
+            data-gold-frame=""
+            aria-hidden="true"
+            className="frame-slide absolute top-[calc(12%+12px)] -right-3 -bottom-3 left-3 rounded-card border border-gold/60 min-[900px]:top-[calc(12%+18px)] min-[900px]:-right-[18px] min-[900px]:-bottom-[18px] min-[900px]:left-[18px]"
+          />
+          <div data-card="" aria-hidden="true" className="card absolute inset-x-0 top-[12%] bottom-0 bg-card" />
+          {/* Inside the card's 1px border: the sides and bottom clip to the card, the top stays open for the head.
+              On load the photo rises up out of the card's bottom edge. */}
+          <div className="absolute inset-x-px top-0 bottom-px overflow-hidden rounded-b-[13px]">
+            <Image
+              src={cutout}
+              alt={`Portrait of ${site.name}`}
+              loading="eager"
+              fetchPriority="high"
+              sizes="(min-width: 900px) 550px, 125vw"
+              className="photo-rise absolute top-[1.5%] left-[-16%] w-[125%] max-w-none"
+            />
+          </div>
+        </Tilt>
       </div>
 
       <div className="relative flex flex-col gap-[22px] px-6 pt-2 pb-4 min-[900px]:w-[min(640px,calc(56%-72px))] min-[900px]:box-content min-[900px]:px-[72px] min-[900px]:pt-[180px]">

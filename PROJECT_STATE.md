@@ -1,6 +1,6 @@
 # Project state
 
-Last updated: 2026-11-27.
+Last updated: 2026-11-28.
 
 This file tracks progress on the portfolio site: what's done, what's next, what's waiting on Seif, and the last check results. Claude updates it after each piece of work. It is committed, so it holds no private details.
 
@@ -10,9 +10,9 @@ This file tracks progress on the portfolio site: what's done, what's next, what'
 - **Mockup:** the homepage is on its third pass, on the design canvas. A local copy is in `docs/design/`.
 - **Design doc:** [docs/superpowers/specs/2026-11-26-portfolio-site-design.md](docs/superpowers/specs/2026-11-26-portfolio-site-design.md), approved by Seif.
 - **Build plan:** [docs/superpowers/plans/2026-11-26-portfolio-foundation-and-homepage.md](docs/superpowers/plans/2026-11-26-portfolio-foundation-and-homepage.md). It covers build steps 1, 2, 4 and 7 in 14 tasks.
-- **Plan progress:** Tasks 1 to 10 of 14 done. Tasks 1 to 4 are pushed; Tasks 5 to 10 (the homepage bundle) wait for Seif's commit.
+- **Plan progress:** Tasks 1 to 10 of 14 done. Tasks 1 to 10 are committed; the review changes of 28 Nov wait for Seif's commit.
 - **How we run it now:** related tasks run as one bundle with one commit (Seif's call, 27 Nov 2026). Next bundle: Tasks 11 to 13 (PatchPulse case study, metadata and share image, 404, weekly link check). Then Task 14, the deploy.
-- **Next step:** bundle 2. Before it starts, Seif confirms PatchPulse's "What's next" text and its test count.
+- **Next step:** bundle 2, once Seif has pushed the homepage review changes.
 
 ## Done
 
@@ -51,6 +51,14 @@ This file tracks progress on the portfolio site: what's done, what's next, what'
   - **New checks:** motion, nav and keyboard focus, hero, projects, sections, contact; and the layout check now also catches content running past the screen edge (it caught a real overflow on phones).
   - The drafts `content/releases.md` and `content/contact.md` are now in code and were removed; `content/experience-and-education.md` keeps only the education half, for its later bundle.
 
+- **Homepage review changes,** done 2026-11-28, from Seif's first look at the site:
+  - **Hero:** the photo is cut out from its background and stands on a plain card like the project cards, cropped from the shoulders up, the head rising above it. A gold hairline frame sits offset behind the card. On load the photo rises into the card and the frame slides out; on desktop the card tilts toward the mouse. The 608 px photo was upscaled so it stays sharp on high-density screens; a test checks the file is wide enough.
+  - **Header links** glide to their section instead of jumping (they still jump under reduced motion).
+  - **Cards and sections** now rise in once as they arrive, staggered, in every browser. Before, the effect was tied to scroll position and finished too quickly to see.
+  - **How I work** is now a rounded ivory panel with large crimson numerals, and its heading stays in view on desktop. This one is a proposal: Seif said the band looked off, so he confirms the new version.
+  - **"Email copied" banner,** in the style of a Souls-like death screen, when the email is copied.
+  - **Fixed along the way:** the space above the phone portrait pushed the site header down; a test now holds the header at the top.
+
 ## Build steps
 
 - [ ] 1. Foundation: `.gitignore`, `CLAUDE.md` split, repo setup commands, scaffold, tokens, fonts, layout, glow, nav, footer, CI and checks
@@ -64,14 +72,14 @@ This file tracks progress on the portfolio site: what's done, what's next, what'
 
 ## Waiting on Seif
 
-- **Before bundle 2:** confirm PatchPulse's "What's next" text and its test count.
+- **Before bundle 2:** nothing. Both PatchPulse answers are in (28 Nov 2026): "What's next" is improving the results and adding more data sources for a broader read of sentiment; the test count is 1,718 passing in the latest CI run (1,318 checks, 284 integration, 116 web; run of 25 Nov 2026).
 - **Once the repo is pushed,** connect it to Vercel in the dashboard (one time).
 - **Assets:**
   - the CV as a PDF, without the phone number;
   - the Waqtach screenshot.
 - **Content:** side-quest content for the About page.
 - **Decisions:**
-  - none open (hero photo and header name decided 27 Nov 2026).
+  - confirm the new How I work panel (or say what still feels off).
 - **Elden Path:**
   - the demo fix (the card says "Demo offline" until then);
   - the measured number.
@@ -83,15 +91,15 @@ This file tracks progress on the portfolio site: what's done, what's next, what'
 
 ## Last check run
 
-27 Nov 2026, after Tasks 5 to 10: `npm run check` passed: lint, typecheck, 41 unit tests, build, 45 browser tests (1 skipped: the CV PDF check waits for the PDF). Screenshots reviewed at 390, 1024 and 1280 px.
+28 Nov 2026, after the homepage review changes: `npm run check` passed: lint, typecheck, 42 unit tests, build, 57 browser tests (1 skipped: the CV PDF check waits for the PDF). Screenshots reviewed at 390 and 1280 px (the hero at 2x density), including the banner and the reveal.
 
 ## Next commit
 
-After Tasks 5 to 10. Seif runs:
+After the 28 Nov homepage review changes. Seif runs:
 
 ```bash
 git add -A
 git status --short
-git commit -m "feat: homepage: glow and motion, header and nav, hero, projects, experience, how I work, research, contact"
+git commit -m "feat: homepage review: cut-out hero portrait in a framed card, smooth section links, staggered reveals, How I work panel, Email copied banner"
 git push
 ```

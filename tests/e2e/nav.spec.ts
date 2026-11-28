@@ -61,3 +61,10 @@ test('the footer carries the name and the sword line', async ({ page }) => {
   await expect(footer).toContainText('© 2026 Seif Eddine Douida');
   await expect(footer).toContainText('Every gold sword opens its source.');
 });
+
+test('section links scroll smoothly, and jump under reduced motion', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('html')).toHaveCSS('scroll-behavior', 'smooth');
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await expect(page.locator('html')).toHaveCSS('scroll-behavior', 'auto');
+});

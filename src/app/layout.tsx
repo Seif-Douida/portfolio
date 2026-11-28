@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { RevealOnScroll } from '@/components/RevealOnScroll';
 import { SiteFooter } from '@/components/SiteFooter';
 import { SiteHeader } from '@/components/SiteHeader';
 import { fraunces, inter } from './fonts';
@@ -26,6 +27,7 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
           {children}
         </main>
         <SiteFooter />
+        <RevealOnScroll />
       </body>
     </html>
   );

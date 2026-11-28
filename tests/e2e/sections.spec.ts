@@ -27,3 +27,15 @@ test('Research shows the thesis and its photo', async ({ page }) => {
   await img.scrollIntoViewIfNeeded();
   await expect.poll(() => img.evaluate((el: HTMLImageElement) => el.naturalWidth)).toBeGreaterThan(0);
 });
+
+test('How I work: large crimson numerals, on a rounded ivory panel', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto('/');
+  const numerals = page.locator('#how ol li [data-numeral]');
+  await expect(numerals).toHaveCount(5);
+  for (const n of await numerals.all()) {
+    await expect(n).toHaveCSS('color', 'rgb(200, 16, 46)');
+    expect(parseFloat(await n.evaluate((e) => getComputedStyle(e).fontSize))).toBeGreaterThanOrEqual(24);
+  }
+  await expect(page.locator('#how [data-panel]')).toHaveCSS('border-top-left-radius', '14px');
+});

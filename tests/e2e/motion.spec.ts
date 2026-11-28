@@ -1,9 +1,8 @@
 import { expect, test } from '@playwright/test';
-import { globSync, readFileSync } from 'node:fs';
 import { routes } from '../routes';
 
 // Check 6 and review focus 5: only the glow loops; reduced motion stops everything and hides
-// nothing; without JavaScript or scroll-driven animation every section still shows.
+// nothing; without JavaScript every section still shows; blocks below the fold rise in once.
 for (const route of routes) {
   test(`check 6: only the glow loops on ${route}`, async ({ page }) => {
     await page.goto(route);
@@ -44,9 +43,27 @@ test('without JavaScript every section heading is visible', async ({ browser }) 
   await context.close();
 });
 
-test('reveal only animates where scroll-driven animation is supported', () => {
-  const css = globSync('.next/static/**/*.css')
-    .map((f) => readFileSync(f, 'utf8'))
-    .join('');
-  expect(css).toMatch(/@supports\s*\(animation-timeline:\s*view\(\)\)\s*{[^}]*\.reveal/);
+test('cards below the fold wait hidden, then rise in once as they scroll into view', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto('/');
+  await expect(page.locator('html')).toHaveAttribute('data-reveal', 'ready');
+  const card = page.locator('#projects article').nth(1);
+  await expect(card).toHaveCSS('opacity', '0');
+  await card.scrollIntoViewIfNeeded();
+  await expect(card).toHaveCSS('opacity', '1');
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await page.waitForTimeout(300);
+  await expect(card).toHaveCSS('opacity', '1');
+});
+
+test('blocks already on screen at load are never hidden', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 2400 });
+  await page.goto('/');
+  await expect(page.locator('html')).toHaveAttribute('data-reveal', 'ready');
+  const hidden = await page.evaluate(() =>
+    [...document.querySelectorAll('.reveal')]
+      .filter((e) => e.getBoundingClientRect().top < innerHeight)
+      .filter((e) => e.hasAttribute('data-pending')).length,
+  );
+  expect(hidden).toBe(0);
 });

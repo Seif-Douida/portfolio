@@ -38,3 +38,28 @@ test('contact links match the site details', async ({ page }) => {
     await expect(contact.getByRole('link', { name: /CV/ })).toHaveCount(0);
   }
 });
+
+test('copying the email raises the "Email copied" banner, then it fades away', async ({ browser }) => {
+  const context = await browser.newContext({ permissions: ['clipboard-read', 'clipboard-write'] });
+  const page = await context.newPage();
+  await page.goto('/');
+  await page.locator('#contact button[data-copy]').click();
+  const banner = page.locator('[data-copied-banner]');
+  await expect(banner).toBeVisible();
+  await expect(banner).toHaveText('Email copied');
+  await expect(banner).toHaveAttribute('aria-hidden', 'true');
+  await expect(banner).toHaveCSS('pointer-events', 'none');
+  await expect(banner).toHaveCount(0, { timeout: 6000 });
+  await context.close();
+});
+
+test('under reduced motion the banner shows without moving', async ({ browser }) => {
+  const context = await browser.newContext({ permissions: ['clipboard-read', 'clipboard-write'], reducedMotion: 'reduce' });
+  const page = await context.newPage();
+  await page.goto('/');
+  await page.locator('#contact button[data-copy]').click();
+  const banner = page.locator('[data-copied-banner]');
+  await expect(banner).toBeVisible();
+  expect(await banner.evaluate((el) => el.getAnimations({ subtree: true }).length)).toBe(0);
+  await context.close();
+});
