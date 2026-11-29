@@ -1,6 +1,6 @@
-import { Analytics } from '@vercel/analytics/next';
 import type { Metadata } from 'next';
 import { RevealOnScroll } from '@/components/RevealOnScroll';
+import { SiteAnalytics } from '@/components/SiteAnalytics';
 import { SiteFooter } from '@/components/SiteFooter';
 import { SiteHeader } from '@/components/SiteHeader';
 import { siteUrl } from '@/lib/site-url';
@@ -36,7 +36,7 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
         </main>
         <SiteFooter />
         <RevealOnScroll />
-        <Analytics />
+        <SiteAnalytics />
       </body>
     </html>
   );

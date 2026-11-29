@@ -12,7 +12,8 @@ This file tracks progress on the portfolio site: what's done, what's next, what'
 - **Build plan:** [docs/superpowers/plans/2026-11-26-portfolio-foundation-and-homepage.md](docs/superpowers/plans/2026-11-26-portfolio-foundation-and-homepage.md). It covers build steps 1, 2, 4 and 7 in 14 tasks.
 - **Plan progress:** Tasks 1 to 13 of 14 done, plus the case-study visuals and the sticky header (29 Nov). Tasks 1 to 10 and the homepage review are pushed; bundle 2 and the visuals wait for Seif's commit.
 - **How we run it now:** related tasks run as one bundle with one commit (Seif's call, 27 Nov 2026). Bundle 2 (Tasks 11 to 13) is done. Next: Task 14, the first deploy.
-- **Next step:** Task 14, the first deploy, once Seif has pushed bundle 2 and connected the repo to Vercel.
+- **Deployed:** the repo is on Vercel (Hobby) at https://seifdouida.me (29 Nov 2026). The live build is the last pushed commit; bundle 2, the case-study visuals and the analytics changes go live when Seif pushes them.
+- **Next step:** Seif pushes, makes `seifdouida.me` the primary domain in Vercel, then the Task 14 review of the live site.
 
 ## Done
 
@@ -74,6 +75,11 @@ This file tracks progress on the portfolio site: what's done, what's next, what'
   - **A sticky "On this page" list** of the five sections beside the text on wide screens.
   - **Sticky header** on every page: clear over the hero, translucent ink with a hairline once you scroll.
 
+- **Analytics and domain,** done 2026-11-29:
+  - Vercel Web Analytics counts page views. Seif's own visits are left out: open any page once with `?analytics=off` to stop counting that browser, `?analytics=on` to count it again.
+  - No custom events: they need a paid Vercel plan (the account is on Hobby).
+  - The site's address is pinned to `https://seifdouida.me` for the sitemap, robots.txt and share links; preview deployments use their own address.
+
 ## Build steps
 
 - [x] 1. Foundation: `.gitignore`, `CLAUDE.md` split, repo setup commands, scaffold, tokens, fonts, layout, glow, nav, footer, CI and checks
@@ -87,7 +93,7 @@ This file tracks progress on the portfolio site: what's done, what's next, what'
 
 ## Waiting on Seif
 
-- **For Task 14:** connect the repo to Vercel in the dashboard (one time), and turn on Analytics in the Vercel project settings.
+- **For Task 14:** in Vercel, Settings → Domains, make `seifdouida.me` the primary domain and redirect `www` to it (today it's the other way round). Then open the live site once with `?analytics=off` in each browser you use.
 - **PatchPulse test count:** the sword links to the CI run of 25 Nov 2026. GitHub deletes run logs after 90 days and shows them only to signed-in visitors, so the proof weakens. Suggested fix: add the count to the PatchPulse README (for example under Results), then the sword can point at that pinned line.
 - **PatchPulse case study:** one line was added from the repo that the draft didn't have: the LLM judge missed its own calibration bar ("What the numbers don’t say"). Keep it or cut it.
 - **Assets:**
@@ -107,7 +113,7 @@ This file tracks progress on the portfolio site: what's done, what's next, what'
 
 ## Last check run
 
-29 Nov 2026, after the case-study visuals and sticky header: `npm run check` passed: lint, typecheck, 50 unit tests, build, 94 browser tests (1 skipped: the CV PDF check waits for the PDF). Screenshots of the case study (diagram steps, charts, figures) and the scrolled header reviewed at 390 and 1280 px. `npm run links` (28 Nov): 15 of 15 ok.
+29 Nov 2026, after the analytics and domain changes: `npm run check` passed: lint, typecheck, 57 unit tests, build, 94 browser tests (1 skipped: the CV PDF check waits for the PDF). Screenshots of the case study (diagram steps, charts, figures) and the scrolled header reviewed at 390 and 1280 px. `npm run links` (28 Nov): 15 of 15 ok.
 
 ## Next commit
 
@@ -116,6 +122,6 @@ After bundle 2 (Tasks 11 to 13) and the case-study visuals. Seif runs:
 ```bash
 git add -A
 git status --short
-git commit -m "feat: PatchPulse case study with diagram, charts and screenshots; sticky header; metadata, share image, sitemap, robots, 404, analytics, weekly link check"
+git commit -m "feat: PatchPulse case study with diagram, charts and screenshots; sticky header; metadata, share image, sitemap, robots, 404, analytics with own-visit opt-out, seifdouida.me, weekly link check"
 git push
 ```
