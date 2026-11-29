@@ -4,6 +4,7 @@ import jardin from '@/assets/previews/jardin.jpg';
 import jobInsight from '@/assets/previews/jobinsight.jpg';
 import patchpulse from '@/assets/previews/patchpulse.jpg';
 import { Proof } from '@/components/Proof';
+import { hasCaseStudy } from '@content/case-studies';
 
 // Project cards. Facts come from each project's repo (the repo overrides any draft copy).
 export type DemoState = 'live' | 'offline';
@@ -143,8 +144,7 @@ export function allDemosLive(ps: Project[]): boolean {
   return ps.filter((p) => p.tier === 'main').every((p) => !p.demo || p.demo.state === 'live');
 }
 
-// Case study pages arrive in later tasks; until then no card links to one.
+// A card links to its case study only once that page exists.
 export function caseStudyHref(slug: Project['slug']): string | null {
-  void slug;
-  return null;
+  return hasCaseStudy(slug) ? `/projects/${slug}` : null;
 }

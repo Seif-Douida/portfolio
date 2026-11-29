@@ -1,6 +1,6 @@
 # Project state
 
-Last updated: 2026-11-28.
+Last updated: 2026-11-29.
 
 This file tracks progress on the portfolio site: what's done, what's next, what's waiting on Seif, and the last check results. Claude updates it after each piece of work. It is committed, so it holds no private details.
 
@@ -10,9 +10,9 @@ This file tracks progress on the portfolio site: what's done, what's next, what'
 - **Mockup:** the homepage is on its third pass, on the design canvas. A local copy is in `docs/design/`.
 - **Design doc:** [docs/superpowers/specs/2026-11-26-portfolio-site-design.md](docs/superpowers/specs/2026-11-26-portfolio-site-design.md), approved by Seif.
 - **Build plan:** [docs/superpowers/plans/2026-11-26-portfolio-foundation-and-homepage.md](docs/superpowers/plans/2026-11-26-portfolio-foundation-and-homepage.md). It covers build steps 1, 2, 4 and 7 in 14 tasks.
-- **Plan progress:** Tasks 1 to 10 of 14 done. Tasks 1 to 10 are committed; the review changes of 28 Nov wait for Seif's commit.
-- **How we run it now:** related tasks run as one bundle with one commit (Seif's call, 27 Nov 2026). Next bundle: Tasks 11 to 13 (PatchPulse case study, metadata and share image, 404, weekly link check). Then Task 14, the deploy.
-- **Next step:** bundle 2, once Seif has pushed the homepage review changes.
+- **Plan progress:** Tasks 1 to 13 of 14 done, plus the case-study visuals and the sticky header (29 Nov). Tasks 1 to 10 and the homepage review are pushed; bundle 2 and the visuals wait for Seif's commit.
+- **How we run it now:** related tasks run as one bundle with one commit (Seif's call, 27 Nov 2026). Bundle 2 (Tasks 11 to 13) is done. Next: Task 14, the first deploy.
+- **Next step:** Task 14, the first deploy, once Seif has pushed bundle 2 and connected the repo to Vercel.
 
 ## Done
 
@@ -59,27 +59,43 @@ This file tracks progress on the portfolio site: what's done, what's next, what'
   - **"Email copied" banner,** in the style of a Souls-like death screen, when the email is copied.
   - **Fixed along the way:** the space above the phone portrait pushed the site header down; a test now holds the header at the top.
 
+- **Plan Tasks 11 to 13 (bundle 2),** done 2026-11-28:
+  - **PatchPulse case study** at `/projects/patchpulse`: header strip (role, dates, status, links, stack) and the five parts, with 9 gold swords. Every number was re-checked against the repo at the pinned commit. The test count (1,718) links to the CI run. The PatchPulse card now links to it.
+  - **Case study template:** MDX through `@next/mdx`, header-strip data checked by a zod schema, and any unknown `/projects/...` address is a real 404.
+  - **Metadata:** a title and description on every page, a share image (ink, glow, name and line), `sitemap.xml`, `robots.txt`, a 404 page ("This page isn’t here."), and Vercel Analytics.
+  - **Weekly link check:** `npm run links` checks every sword source, code link, live demo and the GitHub profile (15 of 15 ok today). A GitHub Actions workflow runs it every Monday and opens or comments on a `link-check` issue when a link breaks.
+  - Every check (privacy, swords, links, palette, fonts, motion, placeholder text, accessibility, layout) now runs on the case study too.
+
+- **Case-study visuals and sticky header,** done 2026-11-29, after Seif found the case study too plain:
+  - **Key numbers** under the title: $0 a month, 91%, 0 of 30, 1,718, each with its sword.
+  - **Interactive system diagram**, redrawn from the PatchPulse README: "All" plus six steps of one night's run (Fetch, Store, Explain, Publish, Answer, Watch), each lighting its parts with a caption. A wide layout on desktop, a tall one on phones. This is build step 6, brought forward.
+  - **Three screenshots of the live dashboard** in browser frames that open the page: a Cyberpunk 2077 patch report, the monitoring page, and an Ask answer with the verifier's rewording. Captured 29 Nov 2026.
+  - **Two charts** from the repo's reports: both causal methods against the pre-set rule, and the review tagger's speed against score. Each has hover and keyboard tooltips, a table of its numbers, and its sword.
+  - **A sticky "On this page" list** of the five sections beside the text on wide screens.
+  - **Sticky header** on every page: clear over the hero, translucent ink with a hairline once you scroll.
+
 ## Build steps
 
-- [ ] 1. Foundation: `.gitignore`, `CLAUDE.md` split, repo setup commands, scaffold, tokens, fonts, layout, glow, nav, footer, CI and checks
-- [ ] 2. Homepage: sections from the mockup, motion set, mobile layout, `Proof`, `ImageDialog`
+- [x] 1. Foundation: `.gitignore`, `CLAUDE.md` split, repo setup commands, scaffold, tokens, fonts, layout, glow, nav, footer, CI and checks
+- [x] 2. Homepage: sections from the mockup, motion set, mobile layout, `Proof`, `ImageDialog`
 - [ ] 3. Education and achievements: mockup update, then cards with their images
-- [ ] 4. Case study template and PatchPulse
+- [x] 4. Case study template and PatchPulse (the diagram comes with step 6)
 - [ ] 5. Job Insight and Elden Path case studies, then Waqtach and Jardin de Parfums
-- [ ] 6. Interactive system diagram
-- [ ] 7. Metadata, share image, sitemap, analytics, 404, weekly link check
+- [x] 6. Interactive system diagram (PatchPulse; the other case studies get theirs with step 5)
+- [x] 7. Metadata, share image, sitemap, analytics, 404, weekly link check
 - [ ] 8. About page
 
 ## Waiting on Seif
 
-- **Before bundle 2:** nothing. Both PatchPulse answers are in (28 Nov 2026): "What's next" is improving the results and adding more data sources for a broader read of sentiment; the test count is 1,718 passing in the latest CI run (1,318 checks, 284 integration, 116 web; run of 25 Nov 2026).
-- **Once the repo is pushed,** connect it to Vercel in the dashboard (one time).
+- **For Task 14:** connect the repo to Vercel in the dashboard (one time), and turn on Analytics in the Vercel project settings.
+- **PatchPulse test count:** the sword links to the CI run of 25 Nov 2026. GitHub deletes run logs after 90 days and shows them only to signed-in visitors, so the proof weakens. Suggested fix: add the count to the PatchPulse README (for example under Results), then the sword can point at that pinned line.
+- **PatchPulse case study:** one line was added from the repo that the draft didn't have: the LLM judge missed its own calibration bar ("What the numbers don’t say"). Keep it or cut it.
 - **Assets:**
   - the CV as a PDF, without the phone number;
   - the Waqtach screenshot.
 - **Content:** side-quest content for the About page.
 - **Decisions:**
-  - confirm the new How I work panel (or say what still feels off).
+  - none open.
 - **Elden Path:**
   - the demo fix (the card says "Demo offline" until then);
   - the measured number.
@@ -91,15 +107,15 @@ This file tracks progress on the portfolio site: what's done, what's next, what'
 
 ## Last check run
 
-28 Nov 2026, after the homepage review changes: `npm run check` passed: lint, typecheck, 42 unit tests, build, 57 browser tests (1 skipped: the CV PDF check waits for the PDF). Screenshots reviewed at 390 and 1280 px (the hero at 2x density), including the banner and the reveal.
+29 Nov 2026, after the case-study visuals and sticky header: `npm run check` passed: lint, typecheck, 50 unit tests, build, 94 browser tests (1 skipped: the CV PDF check waits for the PDF). Screenshots of the case study (diagram steps, charts, figures) and the scrolled header reviewed at 390 and 1280 px. `npm run links` (28 Nov): 15 of 15 ok.
 
 ## Next commit
 
-After the 28 Nov homepage review changes. Seif runs:
+After bundle 2 (Tasks 11 to 13) and the case-study visuals. Seif runs:
 
 ```bash
 git add -A
 git status --short
-git commit -m "feat: homepage review: cut-out hero portrait in a framed card, smooth section links, staggered reveals, How I work panel, Email copied banner"
+git commit -m "feat: PatchPulse case study with diagram, charts and screenshots; sticky header; metadata, share image, sitemap, robots, 404, analytics, weekly link check"
 git push
 ```

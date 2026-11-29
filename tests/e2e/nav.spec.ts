@@ -68,3 +68,37 @@ test('section links scroll smoothly, and jump under reduced motion', async ({ pa
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await expect(page.locator('html')).toHaveCSS('scroll-behavior', 'auto');
 });
+
+test('the header stays at the top while scrolling, and gains a solid backdrop', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto('/');
+  const header = page.locator('[data-site-header]');
+  await expect(header).not.toHaveAttribute('data-scrolled');
+  await expect(header).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+  await page.mouse.wheel(0, 2000);
+  await expect(header).toHaveAttribute('data-scrolled', '');
+  expect((await header.boundingBox())!.y).toBe(0);
+  await expect(header).not.toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+  await expect(header.getByRole('link', { name: 'Projects' })).toBeInViewport();
+});
+
+test('a section reached from the nav starts below the fixed header', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  await page.locator('[data-site-header]').getByRole('link', { name: 'Research' }).click();
+  await expect(page).toHaveURL(/#research$/);
+  const label = page.locator('#research .label').first();
+  const headerBottom = (await page.locator('[data-site-header]').boundingBox())!.height;
+  await expect.poll(async () => (await label.boundingBox())!.y).toBeGreaterThan(headerBottom);
+});
+
+test('on a phone the menu opens from the fixed header after scrolling', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  await page.mouse.wheel(0, 2500);
+  const menu = page.getByRole('button', { name: 'Menu' });
+  await expect(menu).toBeInViewport();
+  await menu.click();
+  await expect(page.locator(`#${await menu.getAttribute('aria-controls')} a[href="/#contact"]`)).toBeInViewport();
+});

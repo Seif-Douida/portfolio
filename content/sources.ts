@@ -33,6 +33,48 @@ export const sources: Source[] = [
     href: `${patch}/reports/evals/2026-11-16.md`,
   },
   {
+    id: 'pp-coverage',
+    label: 'PatchPulse causal benchmark',
+    kind: 'repo',
+    href: `${patch}/reports/causal/benchmark.md`,
+  },
+  {
+    id: 'pp-verifier',
+    label: 'PatchPulse eval report, 16 Nov 2026: the verifier',
+    kind: 'repo',
+    href: `${patch}/reports/evals/2026-11-16.md`,
+  },
+  {
+    id: 'pp-judge',
+    label: 'PatchPulse eval report, 16 Nov 2026: the LLM judge',
+    kind: 'repo',
+    href: `${patch}/reports/evals/2026-11-16.md`,
+  },
+  {
+    id: 'pp-root-cause',
+    label: 'PatchPulse eval report, 16 Nov 2026: root causes',
+    kind: 'repo',
+    href: `${patch}/reports/evals/2026-11-16.md`,
+  },
+  {
+    id: 'pp-gate',
+    label: 'PatchPulse PR #40: a weakened verifier the eval gate blocked',
+    kind: 'repo',
+    href: 'https://github.com/Seif-Douida/patch/pull/40',
+  },
+  {
+    id: 'pp-aspects',
+    label: 'PatchPulse aspect model evaluation',
+    kind: 'repo',
+    href: `${patch}/reports/aspects/phase-2-eval.md`,
+  },
+  {
+    id: 'pp-tests',
+    label: 'PatchPulse CI run, 25 Nov 2026',
+    kind: 'repo',
+    href: 'https://github.com/Seif-Douida/patch/actions/runs/45605226676',
+  },
+  {
     id: 'ji-eval',
     label: 'Job Insight methodology',
     kind: 'repo',

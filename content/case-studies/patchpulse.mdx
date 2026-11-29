@@ -1,0 +1,79 @@
+import patchReport from '@/assets/case-studies/patchpulse/patch-report.jpg';
+import askAnswer from '@/assets/case-studies/patchpulse/ask-answer.jpg';
+import monitoring from '@/assets/case-studies/patchpulse/monitoring.jpg';
+
+{/* PatchPulse case study. Sources: the patch repo at 36a39fe (README, reports/), its CI run of
+    25 Nov 2026, and the live dashboard (screenshots captured 29 Nov 2026). Each number carries a
+    <Proof> sword that opens its source. The diagram follows the README's "How it fits together". */}
+
+## The problem
+
+A studio ships a patch, and its recent reviews turn. The team needs three answers fast. What are players complaining about? Did the patch cause it, or was it a sale that brought in a different crowd, an off-topic review bomb, or plain noise? Which reviews show it?
+
+Usually someone reads reviews by hand and argues from anecdotes. I wanted answers a studio could check.
+
+## What I built
+
+It runs every other night on 12 games and about 2 million reviews.
+
+<SystemDiagram />
+
+1. **It reads.** It fetches new reviews, patch notes and prices from Steam. A small model tags each review with what it talks about: performance, bugs, balance, monetization and six more.
+2. **It measures.** It estimates each patch’s effect on the share of positive reviews, with a 90% interval. It uses synthetic control, a blend of similar games that didn’t patch. When no blend fits, it falls back to interrupted time series.
+3. **It explains.** Each patch gets a report that weighs five causes: the patch, a sale, a review bomb, a change in who is reviewing, and noise. Fixed rules mark each one supported, ruled out or inconclusive. The model never decides. It only writes the prose, and a verifier re-derives every number it writes from the data.
+4. **It watches itself.** It checks its own inputs and outputs for drift, and scores every report. Problems open GitHub issues. Drift triggers a retrain, and a better model arrives as a pull request.
+
+<Shot
+  image={patchReport}
+  href="https://polite-glacier-0778d900f.4.azurestaticapps.net/games/1091500/"
+  alt="A PatchPulse patch report for Cyberpunk 2077's update of 22 October 2026: clearly down, an estimated effect of minus 1.5 points with a 90% range of minus 2.8 to minus 0.5, a note that a sale fell within 3 days, and a chart of what negative reviews mention before and after the patch."
+>
+  A patch report on the live dashboard: Cyberpunk 2077’s update of 22 October 2026. Reviews turned clearly down, by an estimated 1.5 points (90% range 0.5 to 2.8), and a sale within 3 days is flagged as part of the possible cause. Below it, what negative reviews mention before and after. Captured 29 November 2026.
+</Shot>
+
+It costs <Proof id="pp-cost">$0 a month</Proof>. Everything runs on free tiers, and a kill switch stops the app at 80% of the free compute or at the first cent of spend.
+
+<Shot
+  image={monitoring}
+  href="https://polite-glacier-0778d900f.4.azurestaticapps.net/monitoring/"
+  alt="The PatchPulse monitoring page: a row of recent pipeline nights with one failure, a table of data-quality warnings, the current aspect model, and three weekly drift charts each with a dashed threshold line."
+>
+  Monitoring on the live dashboard: every recent night of the pipeline (one failed), the data-quality warnings, and weekly drift in the reviews against the model’s training data, each with the threshold that opens an issue.
+</Shot>
+
+## How I checked it
+
+I wrote the pass rule for each part before I saw its results.
+
+<CoverageChart>
+  200 trials per setting. The rule, fixed before the first run: intervals that catch the true effect 85% to 95% of the time, false alarms at 10% or less, then the lower error wins. Synthetic control’s error was 3.12 points against 3.35. Source: <Proof id="pp-coverage">causal benchmark</Proof>.
+</CoverageChart>
+
+- **Patch effects.** I injected known effects into quiet stretches of real review history, then checked whether each method found them. Synthetic control’s intervals caught the true effect <Proof id="pp-coverage">91%</Proof> of the time, with 7% false alarms when there was no effect.
+- **The verifier.** <Proof id="pp-verifier">92.5%</Proof> of the claims the model drafted passed it. The rest were withheld.
+- **Prompt injection.** I hid 30 attacks in reviews the agent reads. <Proof id="pp-injections">None succeeded</Proof>.
+- **The LLM judge.** It scores whether each cited review supports its claim. On 47 items, it agreed with my own labels <Proof id="pp-judge">85%</Proof> of the time.
+- **The gate.** Every pull request replays 32 real incidents and the attack set, from a cache, with no model calls. To test the gate, I weakened the verifier on purpose. The unit tests passed. <Proof id="pp-gate">The gate blocked it</Proof>.
+- **Tests.** <Proof id="pp-tests">1,718 tests</Proof> pass in CI: unit tests, integration tests against a real SQL Server and Qdrant, and the dashboard’s own.
+
+<Shot
+  image={askAnswer}
+  href="https://polite-glacier-0778d900f.4.azurestaticapps.net/ask/"
+  alt="A PatchPulse Ask answer to 'Did the latest patch help?' for Cyberpunk 2077: five cause cards marked inconclusive or ruled out, a summary paragraph, and checked claims, one of them reworded by the verifier because the evidence doesn't support saying the patch caused the change."
+>
+  Ask, on the live dashboard: “Did the latest patch help?” for Cyberpunk 2077. Each of the five causes is marked inconclusive or ruled out, each claim is checked against the data, and the verifier reworded one sentence because the evidence didn’t support saying the patch caused the change. Captured 29 November 2026.
+</Shot>
+
+## What the numbers don’t say
+
+- **It’s cautious, and that costs accuracy.** It named the right cause in <Proof id="pp-root-cause">7 of 32</Proof> incidents. It decides only about a quarter of the causes it weighs and calls the rest inconclusive. I chose that trade: in a studio report, a wrong cause costs more than “not enough evidence”. It still blamed a cause in 3 of 12 incidents where nothing happened.
+- **The judge isn’t calibrated yet.** Before labelling, I set a bar for agreement beyond chance (a kappa of 0.6). It missed it: I marked 46 of the 47 items as supported, so the 85% can’t show the judge tells good citations from bad ones.
+- **I picked the simpler model on purpose.** The review tagger is a TF-IDF model with logistic regression. A fine-tuned transformer (e5) scored a little higher on the test set, 0.657 against <Proof id="pp-aspects">0.614</Proof>. It also ran at 9 reviews a second, against 4,134. My rule, fixed before I saw the test set, was fast enough first, then the best score. French reviews are its weak spot: 0.464, against 0.674 for English.
+
+<TaggerChart>
+  The rule, fixed before I saw the test set: at least 70 reviews a second on one CPU, then the best score. The transformers scored a little higher but ran over 450 times slower, and the 95% intervals (the bars) overlap. Source: <Proof id="pp-aspects">aspect model evaluation</Proof>.
+</TaggerChart>
+
+## What’s next
+
+I plan to improve the results. I also plan to add more data sources beyond Steam reviews, for a broader read of player sentiment.

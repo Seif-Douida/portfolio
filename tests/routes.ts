@@ -1,5 +1,5 @@
 // Every check runs on every route here. A task that adds a page appends it.
-export const routes: string[] = ['/'];
+export const routes: string[] = ['/', '/projects/patchpulse'];
 
 // Check 9 widths: phone, tablet, small laptop, desktop.
 export const widths = [390, 768, 1024, 1280];

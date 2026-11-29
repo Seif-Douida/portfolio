@@ -1,15 +1,18 @@
 import Link from 'next/link';
 import { CV_PATH, hasCv } from '@/lib/cv';
 import { navItems, site } from '@/lib/site';
+import { HeaderScrollState } from './HeaderScrollState';
 import { MobileNav } from './MobileNav';
 
-// The header overlays the top 88 px of the page, so the hero photo runs behind it.
+// The header is fixed to the top. Over the hero it is clear, so the photo runs behind it; once
+// the page scrolls it gains a translucent ink backdrop and a hairline (globals.css).
 export function SiteHeader() {
   const items = navItems();
   const cv = hasCv() ? CV_PATH : null;
 
   return (
-    <header data-site-header="" className="absolute inset-x-0 top-0 z-20">
+    <header data-site-header="" className="site-header fixed inset-x-0 top-0 z-30">
+      <HeaderScrollState />
       <div className="relative mx-auto flex h-[88px] max-w-[1280px] items-center justify-between px-6 min-[900px]:px-[72px]">
         <Link href="/" className="font-serif text-[20px] text-ivory">
           {site.name}

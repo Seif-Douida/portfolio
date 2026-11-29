@@ -10,17 +10,25 @@
     "typecheck": "next typegen && tsc --noEmit && tsc --noEmit -p tests",
     "test:unit": "vitest run",
     "test:e2e": "playwright test --pass-with-no-tests",
-    "check": "npm run lint && npm run typecheck && npm run test:unit && npm run build && npm run test:e2e"
+    "check": "npm run lint && npm run typecheck && npm run test:unit && npm run build && npm run test:e2e",
+    "links": "tsx --require ./scripts/stub-assets.cjs scripts/run-link-check.ts"
   },
   "dependencies": {
+    "@mdx-js/loader": "^3.1.1",
+    "@mdx-js/react": "^3.1.1",
+    "@next/mdx": "^16.4.6",
+    "@vercel/analytics": "^2.0.1",
     "next": "16.4.6",
     "react": "19.3.0",
-    "react-dom": "19.3.0"
+    "react-dom": "19.3.0",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
+    "@fontsource/fraunces": "^5.3.0",
     "@playwright/test": "^1.65.1",
     "@tailwindcss/turbopack": "4.3.3",
+    "@types/mdx": "^2.0.14",
     "@types/node": "^24.19.4",
     "@types/react": "^19",
     "@types/react-dom": "^19",

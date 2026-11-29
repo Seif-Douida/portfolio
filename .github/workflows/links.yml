@@ -1,0 +1,55 @@
+name: Links
+
+# Every Monday at 06:00 UTC, and on demand: checks every external link the site shows (sword
+# sources, code, live demos, GitHub). When one is down it comments on the open issue labelled
+# link-check, or opens one, so a dead demo or moved file is noticed before a recruiter finds it.
+on:
+  schedule:
+    - cron: '0 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+
+      - id: check
+        shell: bash
+        run: |
+          set -o pipefail
+          npm run --silent links | tee links.log
+
+      - if: failure() && steps.check.outcome == 'failure'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          run_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          {
+            echo "The weekly link check found broken links on $(date -u +%F)."
+            echo
+            echo '```'
+            grep '^FAIL' links.log || echo 'The check failed before it could test the links.'
+            echo '```'
+            echo
+            echo "Run: $run_url"
+          } > body.md
+          issue=$(gh issue list --label link-check --state open --json number --jq '.[0].number // empty')
+          if [ -n "$issue" ]; then
+            gh issue comment "$issue" --body-file body.md
+          else
+            gh label create link-check --description 'Opened by the weekly link check' --force
+            gh issue create --title 'Broken links on the site' --label link-check --body-file body.md
+          fi

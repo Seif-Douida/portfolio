@@ -28,10 +28,9 @@ test('the PatchPulse frame opens the dashboard and its preview loads', async ({ 
   await expect.poll(() => img.evaluate((el: HTMLImageElement) => el.naturalWidth)).toBeGreaterThan(0);
 });
 
-test('Waqtach has no frame, and no case study link exists yet', async ({ page }) => {
+test('Waqtach has no frame', async ({ page }) => {
   await page.goto('/');
   await expect(card(page, 'Waqtach').locator('[data-frame]')).toHaveCount(0);
-  await expect(page.getByRole('link', { name: /Read the case study/ })).toHaveCount(0);
 });
 
 test('hovering a card lifts it and scrolls its preview', async ({ page }) => {

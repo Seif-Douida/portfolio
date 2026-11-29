@@ -33,7 +33,12 @@
     color-scheme: dark;
   }
 
-  /* Section links glide to their section; under reduced motion they jump. */
+  /* Section links glide to their section; under reduced motion they jump. Either way the
+     section lands below the fixed header. */
+  html {
+    scroll-padding-top: 88px;
+  }
+
   @media (prefers-reduced-motion: no-preference) {
     html {
       scroll-behavior: smooth;
@@ -105,6 +110,99 @@
       border-color 0.25s,
       box-shadow 0.25s,
       transform 0.25s;
+  }
+
+  .site-header {
+    border-bottom: 1px solid transparent;
+    transition:
+      background-color 0.3s,
+      border-color 0.3s;
+  }
+
+  .site-header[data-scrolled] {
+    background-color: color-mix(in srgb, var(--color-ink) 86%, transparent);
+    border-bottom-color: var(--color-border);
+    backdrop-filter: blur(12px);
+  }
+
+  /* Case-study charts: the chosen series is crimson, the rest a muted parchment (checked for
+     colour-blind separation against the card); pass regions are a faint wash, excluded ones darker. */
+  .chart-muted-bg {
+    background-color: color-mix(in srgb, var(--color-parchment) 70%, var(--color-card));
+  }
+
+  .chart-pass {
+    border-radius: 4px;
+    background-color: color-mix(in srgb, var(--color-parchment) 9%, transparent);
+  }
+
+  .chart-fail {
+    background-color: color-mix(in srgb, var(--color-ink) 55%, transparent);
+  }
+
+  /* The case-study system diagram. Edges sit under the boxes; a step lights its parts in crimson
+     and dims the rest. */
+  .diagram-edge {
+    fill: none;
+    stroke: color-mix(in srgb, var(--color-parchment) 45%, var(--color-card));
+    stroke-width: 1.5;
+    transition:
+      opacity 0.3s,
+      stroke 0.3s;
+  }
+
+  .diagram-edge-on {
+    stroke: var(--color-crimson-bright);
+    stroke-width: 2.25;
+  }
+
+  .diagram-arrow {
+    fill: color-mix(in srgb, var(--color-parchment) 45%, var(--color-card));
+  }
+
+  .diagram-arrow-on {
+    fill: var(--color-crimson-bright);
+  }
+
+  .diagram-node {
+    transition: opacity 0.3s;
+  }
+
+  .diagram-box {
+    fill: var(--color-ink);
+    stroke: var(--color-border);
+  }
+
+  .diagram-box-on {
+    fill: var(--color-ink);
+    stroke: var(--color-crimson-bright);
+    stroke-width: 1.5;
+  }
+
+  .diagram-title {
+    fill: var(--color-ivory);
+    font-family: var(--font-sans);
+    font-size: 14px;
+  }
+
+  .diagram-sub {
+    fill: var(--color-parchment);
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+  }
+
+  /* On phones the tall layout scales down a little, so its text is set larger, all in sans. */
+  .diagram[data-layout='tall'] .diagram-title {
+    font-size: 16px;
+  }
+
+  .diagram[data-layout='tall'] .diagram-sub {
+    font-family: var(--font-sans);
+    font-size: 13px;
+  }
+
+  .diagram [data-dim] {
+    opacity: 0.22;
   }
 
   .shot {
@@ -354,6 +452,12 @@
     .card-link:hover,
     .card-link:hover .shot img {
       transform: none;
+    }
+
+    .site-header,
+    .diagram-edge,
+    .diagram-node {
+      transition: none;
     }
   }
 }

@@ -1,23 +1,28 @@
 import Image, { type StaticImageData } from 'next/image';
 
 // A live-product preview in a browser window. Tall screenshots scroll on card hover (CSS, in
-// globals.css). With no href the frame is a plain div, never a dead link.
+// globals.css); natural ones keep their own proportions (case-study figures). With no href the
+// frame is a plain div, never a dead link.
 export function BrowserFrame({
   address,
   image,
   alt,
   href,
   scrolls,
-  height,
+  height = 350,
   label,
+  natural = false,
+  sizes = "(min-width: 1200px) 560px, (min-width: 900px) 45vw, 100vw",
 }: {
   address: string;
   image: StaticImageData;
   alt: string;
   href: string | null;
   scrolls: boolean;
-  height: 350 | 240;
+  height?: 350 | 240;
   label?: string;
+  natural?: boolean;
+  sizes?: string;
 }) {
   const body = (
     <>
@@ -32,17 +37,14 @@ export function BrowserFrame({
           {address}
         </span>
       </span>
-      {scrolls ? (
+      {natural ? (
+        <Image src={image} alt={alt} sizes={sizes} className="block h-auto w-full" />
+      ) : scrolls ? (
         <span className="shot" style={{ '--shot-h': `${height}px` } as React.CSSProperties}>
-          <Image src={image} alt={alt} sizes="(min-width: 1200px) 560px, (min-width: 900px) 45vw, 100vw" className="block h-auto w-full" />
+          <Image src={image} alt={alt} sizes={sizes} className="block h-auto w-full" />
         </span>
       ) : (
-        <Image
-          src={image}
-          alt={alt}
-          sizes="(min-width: 1200px) 560px, (min-width: 900px) 45vw, 100vw"
-          className="block aspect-[16/10] w-full object-cover object-top"
-        />
+        <Image src={image} alt={alt} sizes={sizes} className="block aspect-[16/10] w-full object-cover object-top" />
       )}
     </>
   );
