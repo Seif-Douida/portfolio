@@ -24,7 +24,7 @@ export function Shot({
         href={href}
         scrolls={false}
         natural
-        label={`Open this page of the live dashboard: ${url.pathname}`}
+        label={`Open this page of the live site: ${url.host}${url.pathname}`}
         sizes="(min-width: 1100px) 860px, 100vw"
       />
       {/* MDX wraps the caption in a <p>; the caption keeps its own smaller size. */}

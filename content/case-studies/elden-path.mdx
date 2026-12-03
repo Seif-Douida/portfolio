@@ -1,0 +1,88 @@
+import melania from '@/assets/case-studies/elden-path/melania.jpg';
+import moonveil from '@/assets/case-studies/elden-path/moonveil.jpg';
+import phone from '@/assets/case-studies/elden-path/phone.jpg';
+import { eldenPathDiagram } from './diagrams/elden-path';
+
+{/* Elden Path case study, from Seif's draft checked against the Elden-Lore repo at f6adef5 (README,
+    deploy/README.md, backend/eval/runs/, backend/core/retriever.py, tests/). Screenshots are of the
+    live site, captured 3 Dec 2026, and show it as it is (emblem and wiki pictures included). Each
+    number carries a <Proof> sword that opens its source. */}
+
+## The problem
+
+Elden Ring hides its story in item descriptions and scattered dialogue. The community wiki that collects it runs to <Proof id="ep-corpus">4,452 pages</Proof>. Players misspell names (“Melania” for Malenia) and ask for things no single page holds (“the heaviest armor set”, “how many talismans”). A general chatbot fills those gaps with lore that doesn’t exist.
+
+My first version answered well on my laptop, then failed in public. In November the demo died without a sound: the cloud project’s billing was off, and the API had answered 503 for days before I noticed. Every visitor shared one chat history, and nothing stopped anyone from using up the free model quota. The rebuild had to fix both: answers worth trusting, and a service that can’t fail without telling me.
+
+## What I built
+
+It answers from <Proof id="ep-corpus">39,473 passages</Proof> cut from those pages, base game and Shadow of the Erdtree.
+
+<SystemDiagram diagram={eldenPathDiagram} />
+
+1. **It reads.** An offline pipeline walks the wiki, splits each page by section into passages of about 350 tokens, and embeds them on my GPU. Stat cards become structured fields (weapon type, scaling, weight, FP cost, DLC), so “weapons that scale with Dex” is a filter, not a guess.
+2. **It understands the question.** A first model call returns the intent, the names mentioned (typos kept), a standalone version of follow-ups (“what does he drop?”) and the tone. A fuzzy and phonetic matcher maps each name to a wiki entity: that is how “Melania” finds Malenia. When several entities fit, a second call picks a numbered option and the code maps the number back to the exact name, so the model can’t invent a name the wiki doesn’t have.
+3. **It finds the passages.** Vector search in Qdrant, narrowed by entity, category and stat filters, then a small boost for matching titles and sections. Counting and “which is the most” questions skip vector search: the answer is built from the stored fields, so the count is exact.
+4. **It answers.** Gemini streams the answer from the retrieved passages only, in one of two voices, with its sources and the item or boss pictures. The prompt tells it to say so when the wiki doesn’t cover something.
+5. **It keeps itself up.** Every model call has a deadline and a fallback list of up to <Proof id="ep-tiers">six Google models</Proof>. A model that fails is skipped for a while instead of retried on every request: a minute after an overload, until midnight Pacific after its daily quota, an hour after it has been retired. An answer only switches models before its first word, so nobody reads half an answer from one model and the rest from another.
+
+<Shot
+  image={melania}
+  href="https://eldenpath.seifdouida.me/"
+  alt="Elden Path on a desktop screen: the question “How do I beat Melania?” answered about Malenia, Blade of Miquella, with her picture from the wiki above the start of the answer."
+>
+  Typed “Melania”, answered about Malenia, Blade of Miquella: the name matcher finds the boss, and her picture comes from the wiki. Captured 3 December 2026.
+</Shot>
+
+Each browser gets a random anonymous ID and sees only its own chats. Per-IP limits and a global <Proof id="ep-limits">daily question budget</Proof> protect the free model quota. The budget lives in Postgres, so a restart doesn’t reset it. One setting switches chat off for everyone.
+
+It costs <Proof id="ep-cost">$0 a month</Proof>. The API, Qdrant and Postgres run on one Oracle Cloud Always Free arm64 VM, shared with another project, in about 3.5 GB of memory. The site is on Vercel’s free plan and the models on Google AI Studio’s free tier. The server embeds queries with ONNX Runtime instead of PyTorch, and the image went from <Proof id="ep-image">10.5 GB to 1.34 GB</Proof>: 2.7 GB of it was GPU libraries a CPU server can’t use. It didn’t save memory, which I had expected it to.
+
+<Shot
+  image={moonveil}
+  href="https://eldenpath.seifdouida.me/"
+  alt="Elden Path answering “Where do I find the Moonveil katana?”: a picture of the katana, the answer that the Magma Wyrm in Gael Tunnel in Caelid drops it, and a source link to the wiki’s Moonveil page, section “Where to Find Moonveil in Elden Ring”."
+>
+  One answer, start to finish: the item’s picture, the answer, and the wiki section it came from. Captured 3 December 2026.
+</Shot>
+
+<Shot
+  image={phone}
+  href="https://eldenpath.seifdouida.me/"
+  alt="Three phone screens of Elden Path: the first screen with four example questions, the chat panel slid open over the dimmed chat, and an answer about Malenia."
+>
+  On a phone: example questions on the first screen, chats in a slide-in panel, and an answer. Captured 3 December 2026.
+</Shot>
+
+## How I checked it
+
+I run a frozen set of <Proof id="ep-evalset">67 questions</Proof> through the production pipeline, one at a time, and commit every run: its settings, a record of each answer, and a summary. <Proof id="ep-ledger">The ledger</Proof> lists them all.
+
+<AnsweredChart>
+  The same 67 questions, before and after the rebuild. The before run’s times cover only the 19 questions it answered. Sources: <Proof id="ep-eval-before">before</Proof>, <Proof id="ep-eval">after</Proof>.
+</AnsweredChart>
+
+A probe of every free model through the app’s own code showed both Gemma models answering “high demand” on every call, while the Flash-Lite models answered in about a second. So I <Proof id="ep-tiers">reordered the list</Proof> and rebuilt the fallback around deadlines and a memory of failures.
+
+- **Routing and retrieval.** On the after run, the intent was right for <Proof id="ep-eval">59 of 62</Proof> labelled questions and the entity for 41 of 44. A passage from the right wiki page came first for 40 of 44, and was in the top 5 for 43 of 44.
+- **The embedder swap.** Before replacing PyTorch with ONNX Runtime, I wrote the rule: every query vector within cosine 0.999 of the vector PyTorch makes, and the same top-8 search results. On 131 questions the vectors differed by at most 1.2 × 10⁻⁷. <Proof id="ep-parity">97 of the 131</Proof> top-8 lists were identical, and the other 34 differed only in the order of duplicate passages with the same text and score. The cosine rule runs in CI on 20 reference queries.
+- **The reranker I removed.** I added a neural reranker and checked it on the questions that were going wrong. It ranked by shared words, not meaning: for a question about Ranni it pushed Sorceress Sellen up. Filtering by the resolved entity beat it outright on entity and dialogue questions, so <Proof id="ep-reranker">I took it out</Proof>. A small boost from the wiki’s own titles and sections does its job now.
+- **Failure paths.** <Proof id="ep-fallback-tests">Unit tests</Proof> fake every way a model call fails (overloaded, out of quota for the minute or the day, too slow, disconnected, retired) and check that the next model answers and the failed one is skipped for the right time.
+- **Backups.** Postgres is backed up daily to object storage and the corpus has a checksummed snapshot. A drill restores both into scratch copies and compares them with live data: on the VM it passed in <Proof id="ep-backups">70 s</Proof>.
+- **Watchers.** An <Proof id="ep-uptime">uptime check</Proof> twice a day and a daily <Proof id="ep-canary">canary</Proof> that asks three real questions through the public API open a GitHub issue when something breaks, and close it when it recovers. The uptime check also opens one when Google retires a model I use, listing the models that could replace it.
+- **Tests.** <Proof id="ep-tests">449 tests</Proof> pass in CI: 370 unit, 22 against a real Qdrant and Postgres, 23 for the torch-free server, and 18 Vitest and 16 Playwright for the site, on desktop and phone. To check the tests themselves, I broke 11 guarded rules on purpose, one at a time. The suite caught <Proof id="ep-testing-tests">all 11</Proof>.
+
+## What the numbers don’t say
+
+- **The big jump is availability, not better understanding.** The old setup answered 19 of 67 questions because its first models were overloaded. On the questions it did route, it was already about as accurate as the new one (below). The rebuild made the service answer, and answer fast. It didn’t make it understand questions better.
+- **One run each, and no pass rule set in advance.** I compared the new run with the old one after both were done. Each setup ran once, at different times of day. Only 44 of the 67 questions have a labelled entity, and a passage counts as relevant when its page title names that entity, even if the passage doesn’t answer the question. There are no confidence intervals.
+- **Answers aren’t graded yet.** The runs measure routing, retrieval and speed. Nothing checks automatically that each sentence of an answer is backed by a retrieved passage, or that it declines when the wiki is silent. The prompts ask for both, and I check them by hand.
+- **The wiki is a July snapshot.** Edits made since 10 July 2026 aren’t in the corpus. One known chunker bug, a passage that can run past its token budget, is pinned as an expected test failure until the re-chunk.
+
+<RoutedChart>
+  Scored only on the questions each run routed: 14 to 23 before, 44 to 62 after. With counts that small, the honest reading is “about the same”. Sources: <Proof id="ep-eval-before">before</Proof>, <Proof id="ep-eval">after</Proof>.
+</RoutedChart>
+
+## What’s next
+
+Next I audit the corpus against the live wiki (coverage, edits since July, DLC labels) and re-chunk it, which fixes the token-budget bug. Then a second evaluation with passage-level labels, pass rules written before the runs, confidence intervals, and a check on every pull request.

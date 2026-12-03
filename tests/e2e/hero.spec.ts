@@ -113,3 +113,16 @@ test('under reduced motion the photo card never tilts', async ({ page }) => {
   await page.waitForTimeout(600);
   await expect(tilt).toHaveCSS('transform', 'none');
 });
+
+for (const width of [900, 1024, 1280]) {
+  test(`the hero text keeps clear of the portrait at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/');
+    const textRight = await page.evaluate(() =>
+      Math.max(...[...document.querySelectorAll('#top .rise-in')].map((e) => e.getBoundingClientRect().right)),
+    );
+    const portraitLeft = (await page.locator('#top [data-card]').boundingBox())!.x;
+    expect(textRight).toBeLessThanOrEqual(portraitLeft - 32);
+  });
+}

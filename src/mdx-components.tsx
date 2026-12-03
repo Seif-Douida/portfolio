@@ -1,5 +1,7 @@
 import type { MDXComponents } from 'mdx/types';
+import { AnsweredChart } from '@/components/case-study/AnsweredChart';
 import { CoverageChart } from '@/components/case-study/CoverageChart';
+import { RoutedChart } from '@/components/case-study/RoutedChart';
 import { Shot } from '@/components/case-study/Shot';
 import { SystemDiagram } from '@/components/case-study/SystemDiagram';
 import { TaggerChart } from '@/components/case-study/TaggerChart';
@@ -8,7 +10,7 @@ import { slugify } from '@/lib/slug';
 
 // How case-study MDX renders: brand type for headings and body, gold dash bullets like the
 // Experience section, emphasis by colour (Inter ships at 400 only), <Proof> for swords, and the
-// case-study figures: <Shot>, <SystemDiagram>, <CoverageChart>, <TaggerChart>.
+// case-study figures: <Shot>, <SystemDiagram>, and each study's charts.
 // Headings get anchor ids for the section list; text keeps a 720 px measure while figures use the
 // full column.
 const components: MDXComponents = {
@@ -41,6 +43,8 @@ const components: MDXComponents = {
   SystemDiagram,
   CoverageChart,
   TaggerChart,
+  AnsweredChart,
+  RoutedChart,
 };
 
 export function useMDXComponents(): MDXComponents {

@@ -27,6 +27,12 @@ describe('own visits are left out of analytics', () => {
     expect(dropOwnVisits(view('https://seifdouida.me/projects/patchpulse'), storage)).toBeNull();
   });
 
+  it('reads the switch from the page address, since the script strips the query from the event', () => {
+    const storage = memoryStorage();
+    expect(dropOwnVisits(view('https://seifdouida.me/'), storage, 'https://seifdouida.me/?analytics=off')).toBeNull();
+    expect(storage.has('va-disable')).toBe(true);
+  });
+
   it('?analytics=on counts this browser again', () => {
     const storage = memoryStorage({ 'va-disable': '1' });
     const event = view('https://seifdouida.me/?analytics=on');

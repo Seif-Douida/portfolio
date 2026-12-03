@@ -43,7 +43,7 @@ export function CaseStudyHeader({ meta }: { meta: CaseStudyMeta }) {
         style={{ '--i': 4 } as React.CSSProperties}
       >
         {meta.highlights.map((h) => (
-          <li key={h.proof} className="flex flex-col gap-2">
+          <li key={h.value} className="flex flex-col gap-2">
             <span className="font-serif text-[36px] leading-none min-[900px]:text-[48px]">
               <Proof id={h.proof} variant="underline">
                 {h.value}

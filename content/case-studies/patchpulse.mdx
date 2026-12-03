@@ -1,6 +1,7 @@
 import patchReport from '@/assets/case-studies/patchpulse/patch-report.jpg';
 import askAnswer from '@/assets/case-studies/patchpulse/ask-answer.jpg';
 import monitoring from '@/assets/case-studies/patchpulse/monitoring.jpg';
+import { patchpulseDiagram } from './diagrams/patchpulse';
 
 {/* PatchPulse case study. Sources: the patch repo at 36a39fe (README, reports/), its CI run of
     25 Nov 2026, and the live dashboard (screenshots captured 29 Nov 2026). Each number carries a
@@ -16,7 +17,7 @@ Usually someone reads reviews by hand and argues from anecdotes. I wanted answer
 
 It runs every other night on 12 games and about 2 million reviews.
 
-<SystemDiagram />
+<SystemDiagram diagram={patchpulseDiagram} />
 
 1. **It reads.** It fetches new reviews, patch notes and prices from Steam. A small model tags each review with what it talks about: performance, bugs, balance, monetization and six more.
 2. **It measures.** It estimates each patch’s effect on the share of positive reviews, with a 90% interval. It uses synthetic control, a blend of similar games that didn’t patch. When no blend fits, it falls back to interrupted time series.

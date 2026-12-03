@@ -3,20 +3,19 @@ import { expect, test } from '@playwright/test';
 const card = (page: import('@playwright/test').Page, name: string) =>
   page.locator('#projects article').filter({ has: page.getByRole('heading', { name, exact: true }) });
 
-test('the intro makes no "all live" claim', async ({ page }) => {
+test('the intro says all live, since every main demo is up', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('#projects .lede')).toBeVisible();
-  await expect(page.locator('#projects .lede')).not.toContainText('all live');
+  await expect(page.locator('#projects .lede')).toContainText('all live');
 });
 
-test('Elden Path shows its demo as offline and links nowhere live', async ({ page }) => {
+test('Elden Path is live: its frame and demo link open it on its own domain', async ({ page }) => {
   await page.goto('/');
   const elden = card(page, 'Elden Path');
-  await expect(elden.locator('[data-status]')).toHaveText('Demo offline');
-  await expect(elden.getByRole('link', { name: /^Demo/ })).toHaveCount(0);
+  await expect(elden.locator('[data-status]')).toHaveText('Live, checked twice a day');
+  await expect(elden.locator('[data-frame]')).toHaveAttribute('href', 'https://eldenpath.seifdouida.me');
+  await expect(elden.getByRole('link', { name: /^Demo/ })).toHaveAttribute('href', 'https://eldenpath.seifdouida.me');
+  await expect(elden.getByRole('link', { name: /Read the case study/ })).toHaveAttribute('href', '/projects/elden-path');
   await expect(page.locator('a[href^="https://elden-path.vercel.app"]')).toHaveCount(0);
-  await expect(elden.locator('[data-frame]')).toBeVisible();
-  expect(await elden.locator('[data-frame]').evaluate((e) => e.tagName)).not.toBe('A');
 });
 
 test('the PatchPulse frame opens the dashboard and its preview loads', async ({ page }) => {
@@ -28,9 +27,17 @@ test('the PatchPulse frame opens the dashboard and its preview loads', async ({ 
   await expect.poll(() => img.evaluate((el: HTMLImageElement) => el.naturalWidth)).toBeGreaterThan(0);
 });
 
-test('Waqtach has no frame', async ({ page }) => {
+test('Waqtach shows its live site, with no code link', async ({ page }) => {
   await page.goto('/');
-  await expect(card(page, 'Waqtach').locator('[data-frame]')).toHaveCount(0);
+  const waqtach = card(page, 'Waqtach');
+  await expect(waqtach.locator('[data-status]')).toHaveText('Live pilot · Private repo');
+  const frame = waqtach.locator('[data-frame]');
+  await expect(frame).toHaveAttribute('href', 'https://waqtach-qr.vercel.app/en');
+  const img = frame.locator('img');
+  await img.scrollIntoViewIfNeeded();
+  await expect.poll(() => img.evaluate((el: HTMLImageElement) => el.naturalWidth)).toBeGreaterThan(0);
+  await expect(waqtach.getByRole('link', { name: /^Site/ })).toHaveAttribute('href', 'https://waqtach-qr.vercel.app/en');
+  await expect(waqtach.getByRole('link', { name: /^Code/ })).toHaveCount(0);
 });
 
 test('hovering a card lifts it and scrolls its preview', async ({ page }) => {

@@ -60,4 +60,24 @@ export const caseStudyMeta = {
       { value: '1,718', label: 'tests passing in CI', proof: 'pp-tests' },
     ],
   },
+  'elden-path': {
+    slug: 'elden-path',
+    title: 'Elden Path',
+    description:
+      'An Elden Ring lore and guide assistant that answers only from the community wiki, still finds Malenia when you type “Melania”, and keeps answering when one of its models goes down.',
+    role: 'Solo',
+    dates: 'June 2026 to now',
+    status: 'Live since December 2026, checked twice a day',
+    stack: ['Python', 'FastAPI', 'Qdrant', 'bge + ONNX Runtime', 'Gemini', 'Postgres', 'Next.js', 'Oracle Cloud', 'Vercel'],
+    links: [
+      { label: 'Demo', href: 'https://eldenpath.seifdouida.me' },
+      { label: 'Code', href: 'https://github.com/Seif-Douida/Elden-Lore' },
+    ],
+    highlights: [
+      { value: '$0', label: 'a month to run, on free tiers', proof: 'ep-cost' },
+      { value: '67 of 67', label: 'evaluation questions answered, first word in 2.2 s (median)', proof: 'ep-eval' },
+      { value: '43 of 44', label: 'labelled questions with a passage from the right wiki page in the top 5', proof: 'ep-eval' },
+      { value: '449', label: 'tests passing in CI', proof: 'ep-tests' },
+    ],
+  },
 } satisfies Record<string, CaseStudyMeta>;

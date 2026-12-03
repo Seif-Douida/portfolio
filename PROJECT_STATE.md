@@ -1,6 +1,6 @@
 # Project state
 
-Last updated: 2026-11-29.
+Last updated: 2026-12-03.
 
 This file tracks progress on the portfolio site: what's done, what's next, what's waiting on Seif, and the last check results. Claude updates it after each piece of work. It is committed, so it holds no private details.
 
@@ -10,10 +10,10 @@ This file tracks progress on the portfolio site: what's done, what's next, what'
 - **Mockup:** the homepage is on its third pass, on the design canvas. A local copy is in `docs/design/`.
 - **Design doc:** [docs/superpowers/specs/2026-11-26-portfolio-site-design.md](docs/superpowers/specs/2026-11-26-portfolio-site-design.md), approved by Seif.
 - **Build plan:** [docs/superpowers/plans/2026-11-26-portfolio-foundation-and-homepage.md](docs/superpowers/plans/2026-11-26-portfolio-foundation-and-homepage.md). It covers build steps 1, 2, 4 and 7 in 14 tasks.
-- **Plan progress:** Tasks 1 to 13 of 14 done, plus the case-study visuals and the sticky header (29 Nov). Tasks 1 to 10 and the homepage review are pushed; bundle 2 and the visuals wait for Seif's commit.
+- **Plan progress:** all 14 tasks of the first plan are done, plus the case-study visuals, the sticky header, analytics, and the Elden Path case study. Everything up to the case-study visuals is pushed and live; the Task 14 fixes and the Elden Path work wait for Seif's commit.
 - **How we run it now:** related tasks run as one bundle with one commit (Seif's call, 27 Nov 2026). Bundle 2 (Tasks 11 to 13) is done. Next: Task 14, the first deploy.
-- **Deployed:** the repo is on Vercel (Hobby) at https://seifdouida.me (29 Nov 2026). The live build is the last pushed commit; bundle 2, the case-study visuals and the analytics changes go live when Seif pushes them.
-- **Next step:** Seif pushes, makes `seifdouida.me` the primary domain in Vercel, then the Task 14 review of the live site.
+- **Live:** https://seifdouida.me on Vercel (Hobby), since 29 Nov 2026. `www.seifdouida.me` redirects to it. Every push to `main` deploys.
+- **Next step:** the next plan, build step 3 (Education and achievements), starting with its mockup. The open items from bundle 2 come first if Seif wants.
 
 ## Done
 
@@ -80,48 +80,62 @@ This file tracks progress on the portfolio site: what's done, what's next, what'
   - No custom events: they need a paid Vercel plan (the account is on Hobby).
   - The site's address is pinned to `https://seifdouida.me` for the sitemap, robots.txt and share links; preview deployments use their own address.
 
+- **Elden Path case study, and Waqtach live,** done 2026-12-03, after Seif put the Elden Path demo back online and opened the Waqtach pilot:
+  - **Elden Path case study** at `/projects/elden-path`, written from Seif's draft and checked line by line against the Elden-Lore repo at commit f6adef5. Four key numbers ($0 a month, 67 of 67, 43 of 44, 449 tests) and 22 more swords in the text, all pinned to that commit.
+  - **Its diagram:** "All" plus six steps of one question (Read, Ask, Understand, Find, Answer, Watch), wide and tall layouts. The diagram component is now generic: each project's parts, steps and layouts live in `content/case-studies/diagrams/`.
+  - **Two charts:** every question answered, about ten times faster (before and after, three small panels on their own scales); and routing and retrieval on the questions each run routed, which were about the same.
+  - **Three screenshots of the live site,** captured 3 Dec 2026: the "Melania" answer, the Moonveil answer with its source, and three phone screens. They show the product as it is, emblem and wiki pictures included (Seif's call).
+  - **Left out of the draft:** the 0.4 s retired-model test, because no file or pull request in the repo shows it; "filtering did better on every one" became what the retriever's notes say. The draft's homepage-card suggestion is used as written.
+  - **Elden Path card:** live again at `eldenpath.seifdouida.me`, status "Live, checked twice a day", new preview, stack with Gemini and Oracle Cloud, and a second proof line (67 evaluation questions, 2.2 s, $0 a month). The Projects intro says "all live" again.
+  - **Waqtach card:** "Live pilot · Private repo", a preview of its landing page and a Site link. Still no code link.
+  - Seif's draft moved to `sources/` so it stays out of the repo.
+
+- **Plan Task 14, first deploy and review,** done 2026-11-29:
+  - The full browser suite passes against the live site (94 passed, 1 skipped for the CV PDF).
+  - Found and fixed: `?analytics=off` didn't work on the live site (the analytics script removes the query before the filter sees it); it now reads the page's own address.
+  - Found and fixed: between 900 and 1199 px the hero text ran under the portrait. A test now keeps them 32 px apart.
+  - Vercel's analytics script ignores automated browsers, so test runs never count as visits. Live-only checks confirm the script loads and the opt-out works.
+  - Screenshots reviewed at 390, 768, 1024 and 1280 px.
+
 ## Build steps
 
 - [x] 1. Foundation: `.gitignore`, `CLAUDE.md` split, repo setup commands, scaffold, tokens, fonts, layout, glow, nav, footer, CI and checks
 - [x] 2. Homepage: sections from the mockup, motion set, mobile layout, `Proof`, `ImageDialog`
 - [ ] 3. Education and achievements: mockup update, then cards with their images
 - [x] 4. Case study template and PatchPulse (the diagram comes with step 6)
-- [ ] 5. Job Insight and Elden Path case studies, then Waqtach and Jardin de Parfums
-- [x] 6. Interactive system diagram (PatchPulse; the other case studies get theirs with step 5)
+- [ ] 5. Job Insight and Elden Path case studies, then Waqtach and Jardin de Parfums (Elden Path done 3 Dec 2026)
+- [x] 6. Interactive system diagram (PatchPulse and Elden Path; the others get theirs with step 5)
 - [x] 7. Metadata, share image, sitemap, analytics, 404, weekly link check
 - [ ] 8. About page
 
 ## Waiting on Seif
 
-- **For Task 14:** in Vercel, Settings → Domains, make `seifdouida.me` the primary domain and redirect `www` to it (today it's the other way round). Then open the live site once with `?analytics=off` in each browser you use.
+- **After the next push:** open https://seifdouida.me/?analytics=off once in each browser you use, phone included, so your own visits aren't counted.
 - **PatchPulse test count:** the sword links to the CI run of 25 Nov 2026. GitHub deletes run logs after 90 days and shows them only to signed-in visitors, so the proof weakens. Suggested fix: add the count to the PatchPulse README (for example under Results), then the sword can point at that pinned line.
 - **PatchPulse case study:** one line was added from the repo that the draft didn't have: the LLM judge missed its own calibration bar ("What the numbers don’t say"). Keep it or cut it.
-- **Assets:**
-  - the CV as a PDF, without the phone number;
-  - the Waqtach screenshot.
+- **Assets:** the CV as a PDF, without the phone number.
 - **Content:** side-quest content for the About page.
 - **Decisions:**
   - none open.
-- **Elden Path:**
-  - the demo fix (the card says "Demo offline" until then);
-  - the measured number.
+- **Elden Path case study:** read it on the next deploy. One line from the draft is held back until it has a source: the live test where the router moved past a retired model in 0.4 s. If a file or test log in the repo records it, it can go back in under "Failure paths".
 
 ## Known issues
 
-- **Elden Path's API returns 503,** seen on 26 Nov 2026, so the demo chat can't answer.
 - **PatchPulse's README still says "nightly",** but the job has run every other night since 5 Nov 2026.
 
 ## Last check run
 
-29 Nov 2026, after the analytics and domain changes: `npm run check` passed: lint, typecheck, 57 unit tests, build, 94 browser tests (1 skipped: the CV PDF check waits for the PDF). Screenshots of the case study (diagram steps, charts, figures) and the scrolled header reviewed at 390 and 1280 px. `npm run links` (28 Nov): 15 of 15 ok.
+3 Dec 2026, after the Elden Path case study: `npm run check` passed: lint, typecheck, 61 unit tests, build, 124 browser tests (4 skipped: the CV PDF check, and 3 analytics checks that run only against the live site). The first run caught a sword-marked phrase too long for a 390 px screen (sword marks never wrap); the sword now sits on a shorter phrase. Screenshots reviewed at 390 and 1280 px: case study (diagram in both layouts, both charts, all three screenshots loaded once scrolled to) and the homepage cards. `npm run links`: 34 of 34 ok.
 
 ## Next commit
 
-After bundle 2 (Tasks 11 to 13) and the case-study visuals. Seif runs:
+The Task 14 fixes were never committed, so they go out with the Elden Path work in one commit. Seif runs:
 
 ```bash
 git add -A
 git status --short
-git commit -m "feat: PatchPulse case study with diagram, charts and screenshots; sticky header; metadata, share image, sitemap, robots, 404, analytics with own-visit opt-out, seifdouida.me, weekly link check"
+git commit -m "feat: Elden Path case study with diagram, charts and screenshots; Elden Path live again; Waqtach live pilot card; analytics opt-out reads the page address; hero text clears the portrait at 900 to 1199 px; live analytics checks"
 git push
 ```
+
+`git status --short` should list no `sources/`, `cv/`, `docs/design/`, `Brand_guide.md`, `CLAUDE.local.md`, photos or `.env` files.

@@ -12,7 +12,13 @@ describe('the weekly link check', () => {
     expect(urls).toContain('https://github.com/Seif-Douida/patch');
   });
 
-  it('skips offline demos', () => expect(urls.some((u) => u.startsWith('https://elden-path.vercel.app'))).toBe(false));
+  it('includes Elden Path on its own domain and the Waqtach site', () => {
+    expect(urls).toContain('https://eldenpath.seifdouida.me');
+    expect(urls).toContain('https://waqtach-qr.vercel.app/en');
+  });
+
+  it('no longer lists the old Elden Path address', () =>
+    expect(urls.some((u) => u.startsWith('https://elden-path.vercel.app'))).toBe(false));
 
   it('skips LinkedIn, which answers bots with status 999', () =>
     expect(urls.some((u) => u.includes('linkedin.com'))).toBe(false));

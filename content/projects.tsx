@@ -3,6 +3,7 @@ import elden from '@/assets/previews/elden.jpg';
 import jardin from '@/assets/previews/jardin.jpg';
 import jobInsight from '@/assets/previews/jobinsight.jpg';
 import patchpulse from '@/assets/previews/patchpulse.jpg';
+import waqtach from '@/assets/previews/waqtach.jpg';
 import { Proof } from '@/components/Proof';
 import { hasCaseStudy } from '@content/case-studies';
 
@@ -18,7 +19,7 @@ export type Project = {
   line: string;
   proof: React.ReactNode;
   stack: string;
-  demo?: { label: 'Dashboard' | 'Demo' | 'Preview'; url: string; state: DemoState };
+  demo?: { label: 'Dashboard' | 'Demo' | 'Preview' | 'Site'; url: string; state: DemoState };
   code?: string;
   preview?: { image: StaticImageData; address: string; alt: string; scrolls: boolean };
 };
@@ -74,36 +75,43 @@ export const projects: Project[] = [
     slug: 'elden-path',
     tier: 'main',
     label: 'RAG · Retrieval',
-    status: 'Live demo',
+    status: 'Live, checked twice a day',
     name: 'Elden Path',
     line: 'An Elden Ring lore and guide assistant that answers only from the wiki, and says so when the wiki is silent.',
     proof: (
       <>
         Type “Melania” and it still finds Malenia. I tested a neural reranker, saw it rank the wrong characters
-        higher, and removed it.
+        higher, and removed it. It answered all <Proof id="ep-eval">67 evaluation questions</Proof>, first word in
+        2.2 s, for <Proof id="ep-cost">$0 a month</Proof>.
       </>
     ),
-    stack: 'Solo · FastAPI · Qdrant · Gemma · Next.js · GCP',
-    // Its API returns 503 (seen 26 Nov 2026). Back to 'live' once Seif fixes it.
-    demo: { label: 'Demo', url: 'https://elden-path.vercel.app', state: 'offline' },
+    stack: 'Solo · FastAPI · Qdrant · Gemini · Next.js · Oracle Cloud',
+    demo: { label: 'Demo', url: 'https://eldenpath.seifdouida.me', state: 'live' },
     code: 'https://github.com/Seif-Douida/Elden-Lore',
     preview: {
       image: elden,
-      address: 'elden-path.vercel.app',
-      alt: 'Elden Path’s chat hub, with past questions such as “Why was Godwyn killed?” and “malenia place” in the sidebar',
-      scrolls: false,
+      address: 'eldenpath.seifdouida.me',
+      alt: 'Elden Path answering “How do I beat Melania?”: an answer about Malenia, Blade of Miquella, with her picture from the wiki',
+      scrolls: true,
     },
   },
   {
     slug: 'waqtach',
     tier: 'also',
     label: 'Backend · Real-time',
-    status: 'In development · Private repo',
+    status: 'Live pilot · Private repo',
     name: 'Waqtach',
     line: 'A live patient queue for clinics in Algeria. Patients wait at home and get an alert when their turn is near.',
     // Plain text until the screenshot of the test run exists to back a sword.
     proof: <>125 tests, including race tests I checked fail when their lock is removed.</>,
     stack: 'Backend, with Mohamed Bouzekri on the frontend · Node.js · Express · Postgres · Web Push',
+    demo: { label: 'Site', url: 'https://waqtach-qr.vercel.app/en', state: 'live' },
+    preview: {
+      image: waqtach,
+      address: 'waqtach-qr.vercel.app/en',
+      alt: 'The Waqtach landing page in English: “When? Your patients know, from home”, a phone showing a queue number with 5 patients before it, and below, “A full room, and one question all day”',
+      scrolls: true,
+    },
   },
   {
     slug: 'jardin-de-parfums',

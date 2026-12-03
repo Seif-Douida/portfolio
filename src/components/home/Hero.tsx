@@ -53,7 +53,7 @@ export function Hero() {
         </Tilt>
       </div>
 
-      <div className="relative flex flex-col gap-[22px] px-6 pt-2 pb-4 min-[900px]:w-[min(640px,calc(56%-72px))] min-[900px]:box-content min-[900px]:px-[72px] min-[900px]:pt-[180px]">
+      <div className="relative flex flex-col gap-[22px] px-6 pt-2 pb-4 min-[900px]:w-[min(640px,calc(100%-144px-min(440px,38%)-40px))] min-[900px]:box-content min-[900px]:px-[72px] min-[900px]:pt-[180px]">
         <span className="label rise-in" style={{ '--i': 0 } as React.CSSProperties}>
           AI engineer · Manchester
         </span>
